@@ -1,0 +1,30 @@
+
+#####################
+#  2024 Jan 21 Sun  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240120A.tgz cirsim/
+
+! Set up git repository
+
+! Continue filling in initial configuration
+
+#####################
+#  2024 Jan 21 Sun  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240121A.tgz cirsim/
+
+! Continue to copy in basic framwork from other simulations (e.g., pvdsim)
+
+#####################
+#  2024 Jan 20 Sat  #
+#####################
+
+! Backup
+$ cd /home/wsherman/p02/cppsim
+$ tar czvf arcv/cirsim240120A.tgz cirsim/
+
+! Copy in basic framwork from other simulations
