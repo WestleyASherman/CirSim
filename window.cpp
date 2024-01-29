@@ -2,7 +2,6 @@
 // Created by wsherman on 1/20/24.
 //
 
-
 #include "window.h"
 
 #include <gtkmm/builder.h>
@@ -57,7 +56,7 @@ Window::Window(Application &application)
     stop_button_.signal_clicked().connect(sigc::mem_fun(*this, &Window::OnStopClicked));
     quit_button_.signal_clicked().connect(sigc::mem_fun(application_, &Application::OnQuitClicked));
 
-    text_view_.get_buffer()->set_text(application_.config_->description_);
+    text_view_.get_buffer()->set_text(application_.simulation_.GetDescription());
     text_view_.set_monospace(true);
 
     scrolled_window_.add(text_view_);

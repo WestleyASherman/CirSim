@@ -1,10 +1,19 @@
 
 #####################
-#  2024 Jan 21 Sun  #
+#  2024 Jan 28 Sun  #
 #####################
 
 ! Backup
-$ tar czvf arcv/cirsim240120A.tgz cirsim/
+$ tar czvf arcv/cirsim240128A.tgz cirsim/
+
+! Continue filling in initial configuration
+
+#####################
+#  2024 Jan 27 Sat  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240127A.tgz cirsim/
 
 ! Set up git repository
 

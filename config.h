@@ -9,6 +9,10 @@
 #include <gmpxx.h>
 #include "cell_dim_cfg.h"
 #include "lock_cell_cfg.h"
+#include "lock_timer_cfg.h"
+#include "lock_grid_cfg.h"
+#include "cell_atom_cfg.h"
+#include "grid_atom_cfg.h"
 
 namespace cirsim {
 
@@ -27,8 +31,12 @@ public:
     mpf_class time_step_;
     std::string gas_atoms_mass_;
     std::string gas_vel_scale_;
+    std::vector<LockTimerCfg> lock_timers_;
     std::vector<CellDimCfg> cell_dims_;
     std::vector<LockCellCfg> lock_cells_;
+    std::vector<LockGridCfg> lock_grids_;
+    std::vector<CellAtomCfg> cell_atoms_;
+    std::vector<GridAtomCfg> grid_atoms_;
 
 protected:
     void ReadConfigFile(const std::string &cfg_file_name);

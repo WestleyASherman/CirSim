@@ -69,7 +69,31 @@ add_executable(cirsim_window main_window.cpp
         cell_dim.cpp
         cell_dim.h
         entities_by_id.cpp
-        entities_by_id.h)
+        entities_by_id.h
+        lock_timer_cfg.cpp
+        lock_timer_cfg.h
+        time_span.cpp
+        time_span.h
+        lock_timer.cpp
+        lock_timer.h
+        lock_grid_cfg.cpp
+        lock_grid_cfg.h
+        lock_grid.cpp
+        lock_grid.h
+        atom_cfg.cpp
+        atom_cfg.h
+        atom.cpp
+        atom.h
+        cell_atom_cfg.cpp
+        cell_atom_cfg.h
+        cell_atom.cpp
+        cell_atom.h
+        grid_atom_cfg.cpp
+        grid_atom_cfg.h
+        grid_atom.cpp
+        grid_atom.h
+        vec.cpp
+        vec.h)
 add_executable(cirsim_cmdline main_cmdline.cpp
         usr_msg_error.cpp usr_msg_error.h
         config.cpp
@@ -113,7 +137,31 @@ add_executable(cirsim_cmdline main_cmdline.cpp
         cell_dim.cpp
         cell_dim.h
         entities_by_id.cpp
-        entities_by_id.h)
+        entities_by_id.h
+        lock_timer_cfg.cpp
+        lock_timer_cfg.h
+        time_span.cpp
+        time_span.h
+        lock_timer.cpp
+        lock_timer.h
+        lock_grid_cfg.cpp
+        lock_grid_cfg.h
+        lock_grid.cpp
+        lock_grid.h
+        atom_cfg.cpp
+        atom_cfg.h
+        atom.cpp
+        atom.h
+        cell_atom_cfg.cpp
+        cell_atom_cfg.h
+        cell_atom.cpp
+        cell_atom.h
+        grid_atom_cfg.cpp
+        grid_atom_cfg.h
+        grid_atom.cpp
+        grid_atom.h
+        vec.cpp
+        vec.h)
 add_executable(cirsim_test main_test.cpp)
 
 target_link_libraries(cirsim_window ${GTKMM_LIBRARIES} ${GMPXX_LIBRARIES})

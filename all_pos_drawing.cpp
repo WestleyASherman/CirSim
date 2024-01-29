@@ -21,7 +21,8 @@ AllPosDrawing::AllPosDrawing(Window &window)
           zero_("0.0"),
           mouse_regions_{},
           mouse_region_(nullptr) {
-    auto mouse_motion_fun = sigc::mem_fun(*this, &AllPosDrawing::on_mouse_motion);
+    auto mouse_motion_fun
+            = sigc::mem_fun(*this, &AllPosDrawing::on_mouse_motion);
     signal_motion_notify_event().connect(mouse_motion_fun);
     add_events(Gdk::POINTER_MOTION_MASK);
 }
@@ -59,7 +60,7 @@ bool AllPosDrawing::on_draw(const Cairo::RefPtr<Cairo::Context> &cr) {
 
     UpdateMouseOverRegions(pix, simulation);
 
-    //DrawGearCellFills(cr, pix, simulation);
+    DrawLockGrids(cr, pix, simulation);
 
     return true;
 }
@@ -80,6 +81,19 @@ void AllPosDrawing::UpdateMouseOverRegions(const SimToPix &pix, const Simulation
                 cell_y_min, cell_y_max
         );
     }*/
+}
+
+void AllPosDrawing::DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
+                                  const SimToPix &pix, const Simulation &simulation) {
+    for (const LockGrid &lock_grid : simulation.lock_grids_) {
+        DrawLockGrid(cr, pix, lock_grid);
+    }
+}
+
+void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
+                                 const SimToPix &pix, const LockGrid &lock_grid) {
+
+
 }
 
 } // namespace cirsim

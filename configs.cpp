@@ -27,7 +27,7 @@ int Configs::ParseConfigId(const std::string &config_id_text) {
     }
 }
 
-std::shared_ptr<Config> Configs::Create(const std::string &cfg_file_name, int config_id) {
+std::unique_ptr<Config> Configs::Create(const std::string &cfg_file_name, int config_id) {
     if (config_id == UNDEFINED_CONFIG_ID) {
         config_id = 0;
     }

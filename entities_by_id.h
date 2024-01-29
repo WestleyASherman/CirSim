@@ -28,7 +28,7 @@ public:
         }
     }
 
-    virtual ~EntitiesById<T>() = default;
+    virtual ~EntitiesById() = default;
 
     T *Get(const std::string &entity_id,
            const std::string &requesting_id,

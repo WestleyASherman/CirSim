@@ -43,7 +43,6 @@ public:
 
     //void OnSimLoadFileChosen(int response_type);
 
-    const std::shared_ptr<Config> config_;
     Simulation simulation_;
     Window *window_;
 

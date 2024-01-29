@@ -15,8 +15,7 @@ namespace cirsim {
 
 Application::Application(const std::string &cfg_file_name, int config_id)
         : Gtk::Application(), // ("ws.cirsim", Gio::APPLICATION_NON_UNIQUE)
-          config_(Configs::Create(cfg_file_name, config_id)),
-          simulation_(config_),
+          simulation_(cfg_file_name, config_id),
           window_(nullptr),
           img_file_chooser_("Save Screenshots", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER),
           screenshot_requests_(*this) {

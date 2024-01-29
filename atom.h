@@ -1,0 +1,28 @@
+//
+// Created by wsherman on 1/28/24.
+//
+
+#ifndef CIRSIM_ATOM_H
+#define CIRSIM_ATOM_H
+
+#include "atom_cfg.h"
+#include "entity.h"
+
+namespace cirsim {
+
+class SimCounter;
+
+class Atom : public Entity {
+public:
+    explicit Atom(const AtomCfg &cfg);
+
+    ~Atom() override;
+
+protected:
+    const AtomCfg &atom_cfg_;
+
+};
+
+} // namespace cirsim
+
+#endif //CIRSIM_ATOM_H

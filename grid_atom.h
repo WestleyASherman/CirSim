@@ -1,0 +1,29 @@
+//
+// Created by wsherman on 1/28/24.
+//
+
+#ifndef CIRSIM_GRID_ATOM_H
+#define CIRSIM_GRID_ATOM_H
+
+#include "atom_cfg.h"
+#include "grid_atom_cfg.h"
+#include "atom.h"
+
+namespace cirsim {
+
+class SimCounter;
+
+class GridAtom : public Atom {
+public:
+    explicit GridAtom(const GridAtomCfg &cfg);
+
+    ~GridAtom() override;
+
+protected:
+    const GridAtomCfg &grid_atom_cfg_;
+
+};
+
+} // namespace cirsim
+
+#endif //CIRSIM_GRID_ATOM_H

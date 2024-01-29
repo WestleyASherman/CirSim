@@ -7,13 +7,27 @@
 
 namespace cirsim {
 
-std::shared_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name) {
-    std::shared_ptr<Config> cfg = std::make_shared<Config>(cfg_file_name);
+std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name) {
+    std::unique_ptr<Config> cfg = std::make_unique<Config>(cfg_file_name);
     cfg->description_ = "0: initial config";
 
     std::size_t n_cells = 16;
+
     std::string lock_timer_id = "LockTimer";
     std::string cell_dim_id = "CellDim";
+
+
+    cfg->lock_timers_.reserve(1);
+    std::vector<TimeSpan> cell_lock_spans{
+            TimeSpan(0, 5)
+    };
+    std::vector<TimeSpan> grid_lock_spans{
+            TimeSpan(5, 10)
+    };
+    cfg->lock_timers_.emplace_back(
+            lock_timer_id, 10,
+            cell_lock_spans, grid_lock_spans
+    );
 
     cfg->cell_dims_.reserve(1);
     cfg->cell_dims_.emplace_back(cell_dim_id, n_cells);

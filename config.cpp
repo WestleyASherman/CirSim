@@ -21,8 +21,12 @@ Config::Config(const std::string &filename)
           time_step_("1.0"),
           gas_atoms_mass_("1e-4"),
           gas_vel_scale_("1e-2"),
+          lock_timers_(),
           cell_dims_(),
-          lock_cells_() {
+          lock_cells_(),
+          lock_grids_(),
+          cell_atoms_(),
+          grid_atoms_() {
 
     ReadConfigFile(filename);
 }

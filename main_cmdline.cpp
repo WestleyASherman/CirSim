@@ -23,12 +23,10 @@ int main(int argc, char *argv[]) {
 
         mpf_set_default_prec(cirsim::Config::NUMERIC_PRECISION);
 
-        std::shared_ptr<cirsim::Config> cfg = cirsim::Configs::Create(cfg_file_name, config_id);
+        cirsim::Simulation simulation(cfg_file_name, config_id);
 
-        cirsim::Simulation simulation(cfg);
-
-        const std::size_t total_iterations = cfg->total_iterations_;
-        const std::size_t iterations_per_output_row = cfg->iterations_per_output_row_;
+        const std::size_t total_iterations = simulation.GetTotalIterations();
+        const std::size_t iterations_per_output_row = simulation.GetIterationsPerOutputRow();
 
         std::cout << cirsim::Simulation::OutputHeader() << std::endl;
         for (std::size_t iteration = 0;

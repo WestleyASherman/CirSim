@@ -29,6 +29,12 @@ protected:
 
     void UpdateMouseOverRegions(const SimToPix &pix, const Simulation &simulation);
 
+    static void DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
+                              const SimToPix &pix, const Simulation &simulation);
+
+    static void DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
+                             const SimToPix &pix, const LockGrid &lock_grid);
+
     const mpf_class zero_;
     std::vector<MouseRegion> mouse_regions_;
     MouseRegion *mouse_region_;

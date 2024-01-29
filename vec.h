@@ -1,0 +1,28 @@
+//
+// Created by wsherman on 1/28/24.
+//
+
+#ifndef CIRSIM_VEC_H
+#define CIRSIM_VEC_H
+
+#include <gmpxx.h>
+
+namespace cirsim {
+
+class Vec {
+public:
+    explicit Vec(mpf_class x, mpf_class y);
+
+    explicit Vec(const std::string &x, const std::string &y);
+
+    virtual ~Vec();
+
+    static Vec Add(const Vec &v1, const Vec &v2);
+
+    const mpf_class x_;
+    const mpf_class y_;
+};
+
+} // namespace cirsim
+
+#endif //CIRSIM_VEC_H

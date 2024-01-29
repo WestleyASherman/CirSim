@@ -14,7 +14,7 @@ namespace cirsim {
 class InitialConfigs {
 public:
 
-    static std::shared_ptr<Config> Create0(const std::string &cfg_file_name);
+    static std::unique_ptr<Config> Create0(const std::string &cfg_file_name);
 };
 
 } // namespace cirsim

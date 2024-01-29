@@ -16,18 +16,27 @@
 #include "sim_counter.h"
 #include "sim_texter.h"
 #include "cell_dim.h"
+#include "lock_timer.h"
+#include "lock_cell.h"
+#include "lock_grid.h"
+#include "cell_atom.h"
+#include "grid_atom.h"
 
 namespace cirsim {
 
 class Simulation {
 public:
-    explicit Simulation(const std::shared_ptr<Config> &cfg);
+    explicit Simulation(const std::string &cfg_file_name, int config_id);
 
     virtual ~Simulation();
 
-    // description
+    // config
 
     [[nodiscard]] std::string GetDescription() const;
+
+    [[nodiscard]] std::size_t GetTotalIterations() const;
+
+    [[nodiscard]] std::size_t GetIterationsPerOutputRow() const;
 
     // energy
 
@@ -48,24 +57,38 @@ public:
     std::string OutputRow();
 
     // Config (simulation entities have references to this local copy)
-    const Config cfg_;
+    const std::unique_ptr<Config> cfg_;
     // iteration
     std::size_t iteration_;
     // randomness
     unsigned long random_seed_;
     std::default_random_engine random_engine_;
-    // cell dimensions
+    // lock timers
+    std::vector<LockTimer> lock_timers_;
+    // cells and grid
     std::vector<CellDim> cell_dims_;
-
-
+    std::vector<LockCell> lock_cells_;
+    std::vector<LockGrid> lock_grids_;
+    // atoms
+    std::vector<CellAtom> cell_atoms_;
+    std::vector<GridAtom> grid_atoms_;
     // composition
     const SimMover mover_;
     const SimCounter counter_;
     const SimTexter texter_;
 
 protected:
+    void CreateLockTimers();
+
     void CreateCellDims();
 
+    void CreateLockCells();
+
+    void CreateLockGrids();
+
+    void CreateCellAtoms();
+
+    void CreateGridAtoms();
 
     // constants
     const mpf_class neg_one_;

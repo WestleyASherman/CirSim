@@ -10,17 +10,26 @@
 #include "usr_msg_error.h"
 #include "mpf_util.h"
 #include "entities_by_id.h"
+#include "configs.h"
 
 namespace cirsim {
 
-Simulation::Simulation(const Config &cfg)
-        : cfg_(cfg),
-          description_(cfg->description_),
+Simulation::Simulation(const std::string &cfg_file_name, int config_id)
+        : cfg_(Configs::Create(cfg_file_name, config_id)),
         // iteration
           iteration_(0L),
         // randomness
-          random_seed_(cfg_.random_seed_),
+          random_seed_(cfg_->random_seed_),
           random_engine_(random_seed_),
+        // lock timers
+          lock_timers_(),
+        // cells and grid
+          cell_dims_(),
+          lock_cells_(),
+          lock_grids_(),
+        // atoms
+          cell_atoms_(),
+          grid_atoms_(),
         // composition
           mover_(*this),
           counter_(*this),
@@ -32,20 +41,42 @@ Simulation::Simulation(const Config &cfg)
           one_("1.0"),
           two_("2.0"),
         // simulation params
-          time_step_(cfg_.time_step_),
+          time_step_(cfg_->time_step_),
           vel_dist_(0.0L, 1.0L),
         // energy
           total_energy_(neg_one_) {
+    CreateLockTimers();
+    EntitiesById lock_timers_by_id(lock_timers_);
+
     CreateCellDims();
     EntitiesById cell_dims_by_id(cell_dims_);
 
+    CreateLockCells();
+    EntitiesById lock_cells_by_id(lock_cells_);
+
+    CreateLockGrids();
+    EntitiesById lock_grids_by_id(lock_grids_);
+
+    CreateCellAtoms();
+    EntitiesById cell_atoms_by_id(cell_atoms_);
+
+    CreateGridAtoms();
+    EntitiesById grid_atoms_by_id(grid_atoms_);
 }
 
 Simulation::~Simulation()
 = default;
 
 std::string Simulation::GetDescription() const {
-    return cfg_.description_;
+    return cfg_->description_;
+}
+
+std::size_t Simulation::GetTotalIterations() const {
+    return cfg_->total_iterations_;
+}
+
+std::size_t Simulation::GetIterationsPerOutputRow() const {
+    return cfg_->iterations_per_output_row_;
 }
 
 mpf_class Simulation::total_energy() {
@@ -85,10 +116,45 @@ std::string Simulation::OutputRow() {
     return ss.str();
 }
 
+void Simulation::CreateLockTimers() {
+    lock_timers_.reserve(cfg_->lock_timers_.size());
+    for (const LockTimerCfg &lock_timer_cfg: cfg_->lock_timers_) {
+        lock_timers_.emplace_back(lock_timer_cfg);
+    }
+}
+
 void Simulation::CreateCellDims() {
-    cell_dims_.reserve(cfg_.cell_dims_.size());
-    for (const CellDimCfg &cell_dim_cfg : cfg_.cell_dims_) {
+    cell_dims_.reserve(cfg_->cell_dims_.size());
+    for (const CellDimCfg &cell_dim_cfg: cfg_->cell_dims_) {
         cell_dims_.emplace_back(cell_dim_cfg);
+    }
+}
+
+void Simulation::CreateLockCells() {
+    lock_cells_.reserve(cfg_->lock_cells_.size());
+    for (const LockCellCfg &lock_cell_cfg: cfg_->lock_cells_) {
+        lock_cells_.emplace_back(lock_cell_cfg);
+    }
+}
+
+void Simulation::CreateLockGrids() {
+    lock_grids_.reserve(cfg_->lock_grids_.size());
+    for (const LockGridCfg &lock_grid_cfg: cfg_->lock_grids_) {
+        lock_grids_.emplace_back(lock_grid_cfg);
+    }
+}
+
+void Simulation::CreateCellAtoms() {
+    cell_atoms_.reserve(cfg_->cell_atoms_.size());
+    for (const CellAtomCfg &cell_atom_cfg: cfg_->cell_atoms_) {
+        cell_atoms_.emplace_back(cell_atom_cfg);
+    }
+}
+
+void Simulation::CreateGridAtoms() {
+    grid_atoms_.reserve(cfg_->grid_atoms_.size());
+    for (const GridAtomCfg &grid_atom_cfg: cfg_->grid_atoms_) {
+        grid_atoms_.emplace_back(grid_atom_cfg);
     }
 }
 
