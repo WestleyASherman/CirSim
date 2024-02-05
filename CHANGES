@@ -1,5 +1,20 @@
 
 #####################
+#  2024 Feb 04 Sun  #
+#####################
+
+! filled in basic lock grid cell painting
+
+#####################
+#  2024 Feb 03 Sat  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240203A.tgz cirsim/
+
+! worked on lock grid basics (i.e., cell boundary lines)
+
+#####################
 #  2024 Jan 28 Sun  #
 #####################
 

@@ -35,6 +35,25 @@ protected:
     static void DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
                              const SimToPix &pix, const LockGrid &lock_grid);
 
+    static void DrawLineHrz(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x_min, double x_max, double y);
+
+    static void DrawLineVrt(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x, double y_min, double y_max);
+
+    static void DrawLine(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                         double x1, double x2, double y1, double y2);
+
+    static void PathRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+    static void DrawRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+    static void FillRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+
     const mpf_class zero_;
     std::vector<MouseRegion> mouse_regions_;
     MouseRegion *mouse_region_;

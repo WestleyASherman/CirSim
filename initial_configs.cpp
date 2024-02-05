@@ -15,6 +15,7 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
 
     std::string lock_timer_id = "LockTimer";
     std::string cell_dim_id = "CellDim";
+    std::string lock_grid_id = "LockGrid";
 
 
     cfg->lock_timers_.reserve(1);
@@ -38,6 +39,14 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
         cfg->lock_cells_.emplace_back(cell_id, cell_index, lock_timer_id);
     }
 
+    cfg->lock_grids_.reserve(1);
+    cfg->lock_grids_.emplace_back(
+            lock_grid_id, lock_timer_id,
+            10, 10,
+            Vec("-0.1", "-0.1"),
+            Vec("0.1", "0.1"),
+            "0.09"
+    );
 
     return cfg;
 }
