@@ -1,5 +1,26 @@
 
 #####################
+#  2024 Feb 19 Mon  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240219A.tgz cirsim/
+
+#####################
+#  2024 Feb 17 Sat  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240217A.tgz cirsim/
+
+#####################
+#  2024 Feb 10 Sat  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240210A.tgz cirsim/
+
+#####################
 #  2024 Feb 04 Sun  #
 #####################
 

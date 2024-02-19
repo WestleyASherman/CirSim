@@ -22,6 +22,9 @@ public:
 protected:
     const GridAtomCfg &grid_atom_cfg_;
 
+public:
+    Vec pos_;
+    Vec vel_;
 };
 
 } // namespace cirsim

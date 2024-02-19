@@ -21,6 +21,7 @@
 #include "lock_grid.h"
 #include "cell_atom.h"
 #include "grid_atom.h"
+#include "entities_by_id.h"
 
 namespace cirsim {
 
@@ -82,7 +83,8 @@ protected:
 
     void CreateCellDims();
 
-    void CreateLockCells();
+    void CreateLockCells(EntitiesById<CellDim> &cell_dims_by_id,
+                         EntitiesById<GridAtom> &grid_atoms_by_id);
 
     void CreateLockGrids();
 

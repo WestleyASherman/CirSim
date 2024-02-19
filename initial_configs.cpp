@@ -16,7 +16,12 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
     std::string lock_timer_id = "LockTimer";
     std::string cell_dim_id = "CellDim";
     std::string lock_grid_id = "LockGrid";
+    std::string cell_atom_id = "CellAtom";
+    std::string grid_atom_id = "GridAtom";
 
+    std::string cell_inner_radius = "0.2";
+    std::string cell_outer_radius = "0.5";
+    std::string piston_len = "0.3";
 
     cfg->lock_timers_.reserve(1);
     std::vector<TimeSpan> cell_lock_spans{
@@ -36,7 +41,12 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
     cfg->lock_cells_.reserve(n_cells);
     for (std::size_t cell_index = 0; cell_index < n_cells; ++cell_index) {
         std::string cell_id = Configs::CreateId("LockCell", cell_index);
-        cfg->lock_cells_.emplace_back(cell_id, cell_index, lock_timer_id);
+        cfg->lock_cells_.emplace_back(
+                cell_id, cell_index,
+                lock_timer_id, cell_dim_id, grid_atom_id,
+                cell_inner_radius,
+                cell_outer_radius,
+                piston_len);
     }
 
     cfg->lock_grids_.reserve(1);
@@ -47,6 +57,15 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
             Vec("0.1", "0.1"),
             "0.09"
     );
+
+    cfg->cell_atoms_.reserve(1);
+    cfg->cell_atoms_.emplace_back(cell_atom_id,
+                                  0, "0.4", "0.001");
+
+    cfg->grid_atoms_.reserve(1);
+    cfg->grid_atoms_.emplace_back(grid_atom_id,
+                                  Vec("0.0", "0.0"),
+                                  Vec("0.001", "0.001"));
 
     return cfg;
 }

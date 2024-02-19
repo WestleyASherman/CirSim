@@ -29,11 +29,30 @@ protected:
 
     void UpdateMouseOverRegions(const SimToPix &pix, const Simulation &simulation);
 
+    static void DrawLockCells(const Cairo::RefPtr<Cairo::Context> &cr,
+                              const SimToPix &pix, const Simulation &simulation);
+
+    static void DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
+                             const SimToPix &pix, const LockCell &lock_cell);
+
     static void DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
                               const SimToPix &pix, const Simulation &simulation);
 
     static void DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
                              const SimToPix &pix, const LockGrid &lock_grid);
+
+    static void DrawCellAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
+                              const SimToPix &pix, const Simulation &simulation);
+
+    static void DrawCellAtom(const Cairo::RefPtr<Cairo::Context> &cr,
+                             const SimToPix &pix, const CellAtom &cell_atom,
+                             const LockCell &lock_cell);
+
+    static void DrawGridAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
+                              const SimToPix &pix, const Simulation &simulation);
+
+    static void DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
+                             const SimToPix &pix, const GridAtom &grid_atom);
 
     static void DrawLineHrz(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
                             double x_min, double x_max, double y);
@@ -53,6 +72,14 @@ protected:
     static void FillRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
                               double x_min, double x_max, double y_min, double y_max);
 
+    static void PathDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
+
+    static void DrawDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
+
+    static void FillDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
 
     const mpf_class zero_;
     std::vector<MouseRegion> mouse_regions_;

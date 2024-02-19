@@ -95,7 +95,9 @@ add_executable(cirsim_window main_window.cpp
         vec.cpp
         vec.h
         lock_grid_cell.cpp
-        lock_grid_cell.h)
+        lock_grid_cell.h
+        vec_dbl.cpp
+        vec_dbl.h)
 add_executable(cirsim_cmdline main_cmdline.cpp
         usr_msg_error.cpp usr_msg_error.h
         config.cpp
@@ -165,7 +167,9 @@ add_executable(cirsim_cmdline main_cmdline.cpp
         vec.cpp
         vec.h
         lock_grid_cell.cpp
-        lock_grid_cell.h)
+        lock_grid_cell.h
+        vec_dbl.cpp
+        vec_dbl.h)
 add_executable(cirsim_test main_test.cpp)
 
 target_link_libraries(cirsim_window ${GTKMM_LIBRARIES} ${GMPXX_LIBRARIES})

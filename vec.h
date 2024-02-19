@@ -17,7 +17,13 @@ public:
 
     virtual ~Vec();
 
+    static Vec Scale(const mpf_class &scale_factor, const Vec &vec);
+
     static Vec Add(const Vec &v1, const Vec &v2);
+
+    static Vec Midpoint(const Vec &v1, const Vec &v2);
+
+    static mpf_class Dot(const Vec &v1, const Vec &v2);
 
     const mpf_class x_;
     const mpf_class y_;

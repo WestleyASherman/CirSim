@@ -8,8 +8,10 @@
 
 namespace cirsim {
 
-GridAtomCfg::GridAtomCfg(std::string id)
-        : AtomCfg(std::move(id)) {
+GridAtomCfg::GridAtomCfg(std::string id, const Vec &pos, const Vec &vel)
+        : AtomCfg(std::move(id)),
+          pos_(pos),
+          vel_(vel) {
 }
 
 GridAtomCfg::~GridAtomCfg()

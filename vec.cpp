@@ -21,8 +21,23 @@ Vec::Vec(const std::string &x, const std::string &y)
 Vec::~Vec()
 = default;
 
+Vec Vec::Scale(const mpf_class &scale_factor, const Vec &vec) {
+    return Vec(scale_factor * vec.x_, scale_factor * vec.y_);
+}
+
 Vec Vec::Add(const Vec &v1, const Vec &v2) {
     return Vec(v1.x_ + v2.x_, v1.y_ + v2.y_);
+}
+
+Vec Vec::Midpoint(const Vec &v1, const Vec &v2) {
+    mpf_class half("0.5");
+    mpf_class x = half * (v1.x_ + v2.x_);
+    mpf_class y = half * (v1.y_ + v2.y_);
+    return Vec(x, y);
+}
+
+mpf_class Vec::Dot(const Vec &v1, const Vec &v2) {
+    return v1.x_ * v2.x_ + v1.y_ * v2.y_;
 }
 
 } // namespace cirsim

@@ -16,9 +16,9 @@ namespace cirsim {
 template<typename T>
 class EntitiesById {
 public:
-    explicit EntitiesById(std::vector<T> entities) {
+    explicit EntitiesById(std::vector<T> &entities) {
         entities_by_id_.reserve(entities.size());
-        for (T entity: entities) {
+        for (T &entity: entities) {
             std::pair<std::string, T *> entry{entity.GetId(), &entity};
             bool is_unique = entities_by_id_.insert(entry).second;
             if (!is_unique) {

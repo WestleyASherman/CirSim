@@ -60,7 +60,13 @@ bool AllPosDrawing::on_draw(const Cairo::RefPtr<Cairo::Context> &cr) {
 
     UpdateMouseOverRegions(pix, simulation);
 
+    DrawLockCells(cr, pix, simulation);
+
     DrawLockGrids(cr, pix, simulation);
+
+    DrawCellAtoms(cr, pix, simulation);
+
+    DrawGridAtoms(cr, pix, simulation);
 
     return true;
 }
@@ -81,6 +87,82 @@ void AllPosDrawing::UpdateMouseOverRegions(const SimToPix &pix, const Simulation
                 cell_y_min, cell_y_max
         );
     }*/
+}
+
+void AllPosDrawing::DrawLockCells(const Cairo::RefPtr<Cairo::Context> &cr,
+                                  const SimToPix &pix, const Simulation &simulation) {
+    for (const LockCell &lock_cell: simulation.lock_cells_) {
+        DrawLockCell(cr, pix, lock_cell);
+    }
+}
+
+void AllPosDrawing::DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
+                                 const SimToPix &pix, const LockCell &lock_cell) {
+
+    VecDbl rev_inner_point(lock_cell.rev_inner_point_);
+    VecDbl rev_outer_point(lock_cell.rev_outer_point_);
+    VecDbl fwd_inner_point(lock_cell.fwd_inner_point_);
+    VecDbl fwd_outer_point(lock_cell.fwd_outer_point_);
+    VecDbl cen_inner_point(lock_cell.cen_inner_point_);
+    VecDbl cen_outer_point(lock_cell.cen_outer_point_);
+    VecDbl piston_top(lock_cell.GetPistonTop());
+    VecDbl piston_inner_end(lock_cell.GetPistonInnerEnd());
+    VecDbl piston_outer_end(lock_cell.GetPistonOuterEnd());
+
+    // center line
+    cr->set_source_rgb(0.2, 0.2, 0.2);
+    DrawLine(cr, pix,
+             cen_inner_point.x_,
+             cen_outer_point.x_,
+             cen_inner_point.y_,
+             cen_outer_point.y_);
+
+    // wall color
+    cr->set_source_rgb(0.0, 0.4, 0.4);
+
+    // rev wall
+    DrawLine(cr, pix,
+             rev_inner_point.x_,
+             rev_outer_point.x_,
+             rev_inner_point.y_,
+             rev_outer_point.y_);
+
+    // fwd wall
+    DrawLine(cr, pix,
+             fwd_inner_point.x_,
+             fwd_outer_point.x_,
+             fwd_inner_point.y_,
+             fwd_outer_point.y_);
+
+    // inner wall
+    DrawLine(cr, pix,
+             rev_inner_point.x_,
+             fwd_inner_point.x_,
+             rev_inner_point.y_,
+             fwd_inner_point.y_);
+
+    // outer wall
+    DrawLine(cr, pix,
+             rev_outer_point.x_,
+             fwd_outer_point.x_,
+             rev_outer_point.y_,
+             fwd_outer_point.y_);
+
+    // piston top
+    cr->set_source_rgb(0.0, 1.0, 0.0);
+    DrawLine(cr, pix,
+             piston_top.x_,
+             piston_outer_end.x_,
+             piston_top.y_,
+             piston_outer_end.y_);
+
+    // piston rod
+    cr->set_source_rgb(1.0, 1.0, 0.0);
+    DrawLine(cr, pix,
+             piston_inner_end.x_,
+             piston_outer_end.x_,
+             piston_inner_end.y_,
+             piston_outer_end.y_);
 }
 
 void AllPosDrawing::DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
@@ -119,6 +201,47 @@ void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
         double y = y_boundary.get_d();
         DrawLineHrz(cr, pix, grid_min_x, grid_max_x, y);
     }
+}
+
+void AllPosDrawing::DrawCellAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
+                                  const SimToPix &pix, const Simulation &simulation) {
+    for (const CellAtom &cell_atom: simulation.cell_atoms_) {
+        const LockCell &lock_cell = simulation.lock_cells_[cell_atom.cell_index_];
+        DrawCellAtom(cr, pix, cell_atom, lock_cell);
+    }
+}
+
+void AllPosDrawing::DrawCellAtom(const Cairo::RefPtr<Cairo::Context> &cr,
+                                 const SimToPix &pix, const CellAtom &cell_atom,
+                                 const LockCell &lock_cell) {
+    VecDbl atom_point(lock_cell.GetAtomPoint(cell_atom.pos_));
+
+    // outer outline
+    cr->set_source_rgb(0.2, 1.0, 0.0);
+    DrawDot(cr, pix, atom_point.x_, atom_point.y_, 3.0);
+
+    // inner outline
+    cr->set_source_rgb(1.0, 1.0, 0.0);
+    DrawDot(cr, pix, atom_point.x_, atom_point.y_, 2.0);
+
+    // point
+    cr->set_source_rgb(1.0, 0.0, 0.0);
+    DrawDot(cr, pix, atom_point.x_, atom_point.y_, 1.0);
+}
+
+void AllPosDrawing::DrawGridAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
+                                  const SimToPix &pix, const Simulation &simulation) {
+    for (const GridAtom &grid_atom: simulation.grid_atoms_) {
+        DrawGridAtom(cr, pix, grid_atom);
+    }
+}
+
+void AllPosDrawing::DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
+                                 const SimToPix &pix, const GridAtom &grid_atom) {
+    VecDbl pos(grid_atom.pos_);
+
+    cr->set_source_rgb(1.0, 0.0, 0.0);
+    FillDot(cr, pix, pos.x_, pos.y_, 1.0);
 }
 
 void AllPosDrawing::DrawLineHrz(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
@@ -160,6 +283,26 @@ void AllPosDrawing::DrawRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const
 void AllPosDrawing::FillRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
                                   double x_min, double x_max, double y_min, double y_max) {
     PathRectangle(cr, pix, x_min, x_max, y_min, y_max);
+    cr->fill();
+}
+
+void AllPosDrawing::PathDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x_cen, double y_cen, double radius_pix) {
+    cr->begin_new_path();
+    cr->arc(pix.x(x_cen), pix.y(y_cen),
+            radius_pix, 0.0, 2 * M_PI);
+    cr->close_path();
+}
+
+void AllPosDrawing::DrawDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x_cen, double y_cen, double radius_pix) {
+    PathDot(cr, pix, x_cen, y_cen, radius_pix);
+    cr->stroke();
+}
+
+void AllPosDrawing::FillDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x_cen, double y_cen, double radius_pix) {
+    PathDot(cr, pix, x_cen, y_cen, radius_pix);
     cr->fill();
 }
 

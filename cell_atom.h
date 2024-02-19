@@ -5,6 +5,7 @@
 #ifndef CIRSIM_CELL_ATOM_H
 #define CIRSIM_CELL_ATOM_H
 
+#include <gmpxx.h>
 #include "atom_cfg.h"
 #include "cell_atom_cfg.h"
 #include "atom.h"
@@ -22,6 +23,10 @@ public:
 protected:
     const CellAtomCfg &cell_atom_cfg_;
 
+public:
+    std::size_t cell_index_;
+    mpf_class pos_;
+    mpf_class vel_;
 };
 
 } // namespace cirsim

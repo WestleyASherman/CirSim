@@ -6,10 +6,10 @@
 
 #include <iomanip>
 #include <sstream>
+#include <iostream>
 
 #include "usr_msg_error.h"
 #include "mpf_util.h"
-#include "entities_by_id.h"
 #include "configs.h"
 
 namespace cirsim {
@@ -46,22 +46,24 @@ Simulation::Simulation(const std::string &cfg_file_name, int config_id)
         // energy
           total_energy_(neg_one_) {
     CreateLockTimers();
-    EntitiesById lock_timers_by_id(lock_timers_);
+    EntitiesById<LockTimer> lock_timers_by_id(lock_timers_);
 
     CreateCellDims();
-    EntitiesById cell_dims_by_id(cell_dims_);
-
-    CreateLockCells();
-    EntitiesById lock_cells_by_id(lock_cells_);
-
-    CreateLockGrids();
-    EntitiesById lock_grids_by_id(lock_grids_);
-
-    CreateCellAtoms();
-    EntitiesById cell_atoms_by_id(cell_atoms_);
+    EntitiesById<CellDim> cell_dims_by_id(cell_dims_);
 
     CreateGridAtoms();
-    EntitiesById grid_atoms_by_id(grid_atoms_);
+    EntitiesById<GridAtom> grid_atoms_by_id(grid_atoms_);
+
+    CreateLockCells(cell_dims_by_id, grid_atoms_by_id);
+    EntitiesById<LockCell> lock_cells_by_id(lock_cells_);
+
+    CreateLockGrids();
+    EntitiesById<LockGrid> lock_grids_by_id(lock_grids_);
+
+    CreateCellAtoms();
+    EntitiesById<CellAtom> cell_atoms_by_id(cell_atoms_);
+
+
 }
 
 Simulation::~Simulation()
@@ -130,10 +132,19 @@ void Simulation::CreateCellDims() {
     }
 }
 
-void Simulation::CreateLockCells() {
-    lock_cells_.reserve(cfg_->lock_cells_.size());
-    for (const LockCellCfg &lock_cell_cfg: cfg_->lock_cells_) {
-        lock_cells_.emplace_back(lock_cell_cfg);
+void Simulation::CreateLockCells(EntitiesById<CellDim> &cell_dims_by_id,
+                                 EntitiesById<GridAtom> &grid_atoms_by_id) {
+    const std::size_t n_lock_cells = cfg_->lock_cells_.size();
+    lock_cells_.reserve(n_lock_cells);
+    for (std::size_t cell_index = 0; cell_index < n_lock_cells; ++cell_index) {
+        const LockCellCfg &cfg = cfg_->lock_cells_[cell_index];
+        const CellDim *cell_dim = cell_dims_by_id.Get(
+                cfg.cell_dim_id_, cfg.id_, "CellDim"
+        );
+        const GridAtom *grid_atom = grid_atoms_by_id.Get(
+                cfg.grid_atom_id_, cfg.id_, "GridAtom"
+        );
+        lock_cells_.emplace_back(cfg, cell_index, *cell_dim, *grid_atom);
     }
 }
 

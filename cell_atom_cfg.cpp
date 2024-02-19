@@ -8,8 +8,12 @@
 
 namespace cirsim {
 
-CellAtomCfg::CellAtomCfg(std::string id)
-        : AtomCfg(std::move(id)) {
+CellAtomCfg::CellAtomCfg(std::string id, std::size_t cell_index,
+                         std::string pos, std::string vel)
+        : AtomCfg(std::move(id)),
+          cell_index_(cell_index),
+          pos_(std::move(pos)),
+          vel_(std::move(vel)) {
 }
 
 CellAtomCfg::~CellAtomCfg()

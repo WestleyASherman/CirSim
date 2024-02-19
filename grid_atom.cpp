@@ -8,7 +8,9 @@ namespace cirsim {
 
 GridAtom::GridAtom(const GridAtomCfg &cfg)
         : Atom(cfg),
-          grid_atom_cfg_(cfg) {
+          grid_atom_cfg_(cfg),
+          pos_(cfg.pos_),
+          vel_(cfg.vel_) {
 }
 
 GridAtom::~GridAtom()

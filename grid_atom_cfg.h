@@ -6,14 +6,18 @@
 #define CIRSIM_GRID_ATOM_CFG_H
 
 #include "atom_cfg.h"
+#include "vec.h"
 
 namespace cirsim {
 
 class GridAtomCfg : public AtomCfg {
 public:
-    explicit GridAtomCfg(std::string id);
+    explicit GridAtomCfg(std::string id, const Vec &pos, const Vec &vel);
 
     ~GridAtomCfg() override;
+
+    const Vec pos_;
+    const Vec vel_;
 };
 
 }
