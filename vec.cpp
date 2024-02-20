@@ -21,6 +21,14 @@ Vec::Vec(const std::string &x, const std::string &y)
 Vec::~Vec()
 = default;
 
+const mpf_class &Vec::x() const {
+    return x_;
+}
+
+const mpf_class &Vec::y() const {
+    return y_;
+}
+
 Vec Vec::Scale(const mpf_class &scale_factor, const Vec &vec) {
     return Vec(scale_factor * vec.x_, scale_factor * vec.y_);
 }

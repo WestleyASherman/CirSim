@@ -60,7 +60,7 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
 
     cfg->cell_atoms_.reserve(1);
     cfg->cell_atoms_.emplace_back(cell_atom_id,
-                                  0, "0.4", "0.001");
+                                  0, "0.4", "0.01");
 
     cfg->grid_atoms_.reserve(1);
     cfg->grid_atoms_.emplace_back(grid_atom_id,

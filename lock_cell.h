@@ -40,13 +40,15 @@ protected:
     const GridAtom &grid_atom_;
 
 public:
-    const Vec rev_inner_point_;
-    const Vec rev_outer_point_;
-    const Vec fwd_inner_point_;
-    const Vec fwd_outer_point_;
-    const Vec cen_inner_point_;
-    const Vec cen_outer_point_;
+    const mpf_class inner_radius_;
+    const mpf_class outer_radius_;
     const mpf_class piston_len_;
+    const Vec rev_inner_vertex_;
+    const Vec rev_outer_vertex_;
+    const Vec fwd_inner_vertex_;
+    const Vec fwd_outer_vertex_;
+    const Vec cell_inner_midpoint_;
+    const Vec cell_outer_midpoint_;
     const Vec piston_dir_;
     const Vec piston_rod_;
 };

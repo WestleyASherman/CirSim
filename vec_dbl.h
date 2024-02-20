@@ -17,8 +17,13 @@ public:
 
     virtual ~VecDbl();
 
+    [[nodiscard]] const double &x() const;
+
+    [[nodiscard]] const double &y() const;
+
     static VecDbl Add(const VecDbl &v1, const VecDbl &v2);
 
+protected:
     const double x_;
     const double y_;
 };

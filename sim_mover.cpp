@@ -8,6 +8,7 @@
 
 #include "simulation.h"
 #include "col/col_none.h"
+#include "mov/mov_beyond_wall.h"
 
 namespace cirsim {
 
@@ -30,8 +31,8 @@ void SimMover::FindAndApplyNextCollision(mpf_class &step_time_remaining) const {
 
     if (col->next_collision_time_ < step_time_remaining) {
         //std::cout << "collision <= remaining: "
-        //        << next_collision_time << " "
-        //                << time_remaining << std::endl;
+        //          << col->next_collision_time_ << " "
+        //          << step_time_remaining << std::endl;
         MovePositionsByTimeIncrement(col->next_collision_time_);
         step_time_remaining -= col->next_collision_time_;
     } else {
@@ -43,11 +44,19 @@ void SimMover::FindAndApplyNextCollision(mpf_class &step_time_remaining) const {
 }
 
 void SimMover::MovePositionsByTimeIncrement(const mpf_class &time_increment) const {
+    for (CellAtom &cell_atom: sim_.cell_atoms_) {
+        cell_atom.MovePosByTime(time_increment);
+    }
+    for (GridAtom &grid_atom: sim_.grid_atoms_) {
+        grid_atom.MovePosByTime(time_increment);
+    }
 }
 
 std::vector<std::unique_ptr<MovFinder>> SimMover::CreateMovFinders(Simulation &sim) {
     std::vector<std::unique_ptr<MovFinder>> mov_finders;
     mov_finders.reserve(1);
+
+    mov_finders.push_back(std::make_unique<MovBeyondWall>(sim));
 
     return mov_finders;
 }

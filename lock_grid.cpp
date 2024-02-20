@@ -11,11 +11,11 @@ LockGrid::LockGrid(const LockGridCfg &cfg)
         : Entity(cfg),
           lock_grid_cfg_(cfg),
           x_boundaries_(CreateBoundaries(cfg.n_cells_x_,
-                                         cfg.grid_min_.x_,
-                                         cfg.grid_max_.x_)),
+                                         cfg.grid_min_.x(),
+                                         cfg.grid_max_.x())),
           y_boundaries_(CreateBoundaries(cfg.n_cells_y_,
-                                         cfg.grid_min_.y_,
-                                         cfg.grid_max_.y_)),
+                                         cfg.grid_min_.y(),
+                                         cfg.grid_max_.y())),
           all_cells_(CreateAllCells(cfg, x_boundaries_, y_boundaries_)),
           open_cells_(CreateOpenCells(all_cells_)) {
     ConnectCellsBeyond();

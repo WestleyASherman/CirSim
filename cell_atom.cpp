@@ -17,4 +17,8 @@ CellAtom::CellAtom(const CellAtomCfg &cfg)
 CellAtom::~CellAtom()
 = default;
 
+void CellAtom::MovePosByTime(const mpf_class &time_increment) {
+    pos_ += time_increment * vel_;
+}
+
 } // namespace cirsim

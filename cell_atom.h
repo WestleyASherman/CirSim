@@ -20,6 +20,8 @@ public:
 
     ~CellAtom() override;
 
+    void MovePosByTime(const mpf_class &time_increment);
+
 protected:
     const CellAtomCfg &cell_atom_cfg_;
 

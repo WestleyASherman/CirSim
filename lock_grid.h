@@ -30,7 +30,6 @@ public:
 
     [[nodiscard]] std::size_t CellIndex(std::size_t index_x, std::size_t index_y) const;
 
-
     // walls
     const std::vector<mpf_class> x_boundaries_;
     const std::vector<mpf_class> y_boundaries_;

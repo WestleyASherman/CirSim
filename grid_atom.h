@@ -19,6 +19,8 @@ public:
 
     ~GridAtom() override;
 
+    void MovePosByTime(const mpf_class &time_increment);
+
 protected:
     const GridAtomCfg &grid_atom_cfg_;
 

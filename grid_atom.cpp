@@ -16,4 +16,8 @@ GridAtom::GridAtom(const GridAtomCfg &cfg)
 GridAtom::~GridAtom()
 = default;
 
+void GridAtom::MovePosByTime(const mpf_class &time_increment) {
+    pos_ = Vec::Add(pos_, Vec::Scale(time_increment, vel_));
+}
+
 } // namespace cirsim

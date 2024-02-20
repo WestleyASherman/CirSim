@@ -97,7 +97,11 @@ add_executable(cirsim_window main_window.cpp
         lock_grid_cell.cpp
         lock_grid_cell.h
         vec_dbl.cpp
-        vec_dbl.h)
+        vec_dbl.h
+        mov/mov_beyond_wall.cpp
+        mov/mov_beyond_wall.h
+        col/col_beyond_max.cpp
+        col/col_beyond_max.h)
 add_executable(cirsim_cmdline main_cmdline.cpp
         usr_msg_error.cpp usr_msg_error.h
         config.cpp
@@ -169,7 +173,11 @@ add_executable(cirsim_cmdline main_cmdline.cpp
         lock_grid_cell.cpp
         lock_grid_cell.h
         vec_dbl.cpp
-        vec_dbl.h)
+        vec_dbl.h
+        mov/mov_beyond_wall.cpp
+        mov/mov_beyond_wall.h
+        col/col_beyond_max.cpp
+        col/col_beyond_max.h)
 add_executable(cirsim_test main_test.cpp)
 
 target_link_libraries(cirsim_window ${GTKMM_LIBRARIES} ${GMPXX_LIBRARIES})

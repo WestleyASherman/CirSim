@@ -11,40 +11,45 @@
 #include "mpf_util.h"
 
 namespace cirsim {
+const std::size_t CellDim::DIR_OFFSET_REV = 0;
+const std::size_t CellDim::DIR_OFFSET_CEN = 1;
+const std::size_t CellDim::DIR_OFFSET_FWD = 2; // Same as REV of next cell.
 
 CellDim::CellDim(const CellDimCfg &cfg)
         : Entity(cfg),
           cell_dim_cfg_(cfg),
+          vertex_radius_scale_(CalcVertexRadiusScale(cfg)),
           dirs_by_index_(CreateDirsByIndex(cfg)) {
 }
 
 CellDim::~CellDim()
 = default;
 
-Vec CellDim::GetRevPoint(std::size_t cell_index,
-                         const mpf_class &radius) const {
-    return GetPoint(cell_index, radius, 0);
+Vec CellDim::GetRevVertex(std::size_t cell_index,
+                          const mpf_class &cell_radius) const {
+    mpf_class vertex_radius(vertex_radius_scale_ * cell_radius);
+    return GetPoint(cell_index, vertex_radius, DIR_OFFSET_REV);
 }
 
-Vec CellDim::GetCenPoint(std::size_t cell_index,
-                         const mpf_class &radius) const {
-    return GetPoint(cell_index, radius, 1);
+Vec CellDim::GetFwdVertex(std::size_t cell_index,
+                          const mpf_class &cell_radius) const {
+    mpf_class vertex_radius(vertex_radius_scale_ * cell_radius);
+    return GetPoint(cell_index, vertex_radius, DIR_OFFSET_FWD);
 }
 
-Vec CellDim::GetFwdPoint(std::size_t cell_index,
-                         const mpf_class &radius) const {
-    return GetPoint(cell_index, radius, 2);
+Vec CellDim::GetCellMidpoint(std::size_t cell_index,
+                             const mpf_class &cell_radius) const {
+    return GetPoint(cell_index, cell_radius, DIR_OFFSET_CEN);
 }
 
 Vec CellDim::GetPistonDir(std::size_t cell_index) const {
-    std::size_t dir_offset = 1;
-    std::size_t dir_index = (2 * cell_index + dir_offset) % dirs_by_index_.size();
+    std::size_t dir_index = (2 * cell_index + DIR_OFFSET_CEN) % dirs_by_index_.size();
     return dirs_by_index_[dir_index];
 }
 
 Vec CellDim::GetPistonRod(std::size_t cell_index,
                           const mpf_class &piston_len) const {
-    return GetCenPoint(cell_index, piston_len);
+    return GetCellMidpoint(cell_index, piston_len);
 }
 
 [[nodiscard]] Vec CellDim::GetPoint(std::size_t cell_index,
@@ -53,6 +58,13 @@ Vec CellDim::GetPistonRod(std::size_t cell_index,
     std::size_t dir_index = (2 * cell_index + dir_offset) % dirs_by_index_.size();
     const Vec &dir = dirs_by_index_[dir_index];
     return Vec::Scale(radius, dir);
+}
+
+mpf_class CellDim::CalcVertexRadiusScale(const CellDimCfg &cfg) {
+    std::size_t n_dirs = 2 * cfg.n_cells_;
+    long double angle = 2.0l * M_PIl / ((long double) n_dirs);
+    std::string cos_str = MpfUtil::longDblToStr(cosl(angle));
+    return mpf_class("1.0") / mpf_class(cos_str);
 }
 
 std::vector<Vec> CellDim::CreateDirsByIndex(const CellDimCfg &cfg) {

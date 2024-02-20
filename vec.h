@@ -17,6 +17,10 @@ public:
 
     virtual ~Vec();
 
+    [[nodiscard]] const mpf_class &x() const;
+
+    [[nodiscard]] const mpf_class &y() const;
+
     static Vec Scale(const mpf_class &scale_factor, const Vec &vec);
 
     static Vec Add(const Vec &v1, const Vec &v2);
@@ -25,8 +29,9 @@ public:
 
     static mpf_class Dot(const Vec &v1, const Vec &v2);
 
-    const mpf_class x_;
-    const mpf_class y_;
+protected:
+    mpf_class x_;
+    mpf_class y_;
 };
 
 } // namespace cirsim

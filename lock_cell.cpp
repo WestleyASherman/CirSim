@@ -11,15 +11,17 @@ LockCell::LockCell(const LockCellCfg &cfg, std::size_t cell_index,
         : Cell(cfg),
           lock_cell_cfg_(cfg),
           grid_atom_(grid_atom),
-          rev_inner_point_(cell_dim.GetRevPoint(cell_index, cfg.inner_radius_)),
-          rev_outer_point_(cell_dim.GetRevPoint(cell_index, cfg.outer_radius_)),
-          fwd_inner_point_(cell_dim.GetFwdPoint(cell_index, cfg.inner_radius_)),
-          fwd_outer_point_(cell_dim.GetFwdPoint(cell_index, cfg.outer_radius_)),
-          cen_inner_point_(Vec::Midpoint(rev_inner_point_, fwd_inner_point_)),
-          cen_outer_point_(Vec::Midpoint(rev_outer_point_, fwd_outer_point_)),
+          inner_radius_(cfg.inner_radius_),
+          outer_radius_(cfg.outer_radius_),
           piston_len_(cfg.piston_len_),
+          rev_inner_vertex_(cell_dim.GetRevVertex(cell_index, inner_radius_)),
+          rev_outer_vertex_(cell_dim.GetRevVertex(cell_index, outer_radius_)),
+          fwd_inner_vertex_(cell_dim.GetFwdVertex(cell_index, inner_radius_)),
+          fwd_outer_vertex_(cell_dim.GetFwdVertex(cell_index, outer_radius_)),
+          cell_inner_midpoint_(cell_dim.GetCellMidpoint(cell_index, inner_radius_)),
+          cell_outer_midpoint_(cell_dim.GetCellMidpoint(cell_index, outer_radius_)),
           piston_dir_(cell_dim.GetPistonDir(cell_index)),
-          piston_rod_(cell_dim.GetPistonRod(cell_index, cfg.piston_len_)) {
+          piston_rod_(cell_dim.GetPistonRod(cell_index, piston_len_)) {
 }
 
 LockCell::~LockCell()
