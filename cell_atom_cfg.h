@@ -11,11 +11,12 @@ namespace cirsim {
 
 class CellAtomCfg : public AtomCfg {
 public:
-    explicit CellAtomCfg(std::string id, std::size_t cell_index,
+    explicit CellAtomCfg(std::string id, std::string mass, std::size_t cell_index,
                          std::string pos, std::string vel);
 
     ~CellAtomCfg() override;
 
+    const std::string mass_;
     const std::size_t cell_index_;
     const std::string pos_;
     const std::string vel_;

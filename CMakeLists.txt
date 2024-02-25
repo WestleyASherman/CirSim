@@ -101,7 +101,13 @@ add_executable(cirsim_window main_window.cpp
         mov/mov_beyond_wall.cpp
         mov/mov_beyond_wall.h
         col/col_beyond_max.cpp
-        col/col_beyond_max.h)
+        col/col_beyond_max.h
+        mov/mov_cell_atom_piston.cpp
+        mov/mov_cell_atom_piston.h
+        col/col_cell_atom_piston.cpp
+        col/col_cell_atom_piston.h
+        col/col_vel_pair.cpp
+        col/col_vel_pair.h)
 add_executable(cirsim_cmdline main_cmdline.cpp
         usr_msg_error.cpp usr_msg_error.h
         config.cpp
@@ -177,7 +183,13 @@ add_executable(cirsim_cmdline main_cmdline.cpp
         mov/mov_beyond_wall.cpp
         mov/mov_beyond_wall.h
         col/col_beyond_max.cpp
-        col/col_beyond_max.h)
+        col/col_beyond_max.h
+        mov/mov_cell_atom_piston.cpp
+        mov/mov_cell_atom_piston.h
+        col/col_cell_atom_piston.cpp
+        col/col_cell_atom_piston.h
+        col/col_vel_pair.cpp
+        col/col_vel_pair.h)
 add_executable(cirsim_test main_test.cpp)
 
 target_link_libraries(cirsim_window ${GTKMM_LIBRARIES} ${GMPXX_LIBRARIES})

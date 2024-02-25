@@ -7,7 +7,7 @@
 namespace cirsim {
 
 LockCell::LockCell(const LockCellCfg &cfg, std::size_t cell_index,
-                   const CellDim &cell_dim, const GridAtom &grid_atom)
+                   const CellDim &cell_dim, GridAtom &grid_atom)
         : Cell(cfg),
           lock_cell_cfg_(cfg),
           grid_atom_(grid_atom),
@@ -27,9 +27,18 @@ LockCell::LockCell(const LockCellCfg &cfg, std::size_t cell_index,
 LockCell::~LockCell()
 = default;
 
+[[nodiscard]] const mpf_class &LockCell::GetPistonMass() const {
+    return grid_atom_.mass_;
+}
+
 mpf_class LockCell::GetPistonPos() const {
     mpf_class pos_dif = Vec::Dot(piston_dir_, grid_atom_.pos_);
     return pos_dif + piston_len_;
+}
+
+void LockCell::SetPistonVel(const mpf_class &vel) {
+    const mpf_class increment = vel - Vec::Dot(piston_dir_, grid_atom_.vel_);
+    grid_atom_.vel_ = Vec::Scale(increment, piston_dir_);
 }
 
 mpf_class LockCell::GetPistonVel() const {

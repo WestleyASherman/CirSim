@@ -9,6 +9,7 @@ namespace cirsim {
 CellAtom::CellAtom(const CellAtomCfg &cfg)
         : Atom(cfg),
           cell_atom_cfg_(cfg),
+          mass_(cfg.mass_),
           cell_index_(cfg.cell_index_),
           pos_(cfg.pos_),
           vel_(cfg.vel_) {

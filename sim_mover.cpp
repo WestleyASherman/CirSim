@@ -9,6 +9,7 @@
 #include "simulation.h"
 #include "col/col_none.h"
 #include "mov/mov_beyond_wall.h"
+#include "mov/mov_cell_atom_piston.h"
 
 namespace cirsim {
 
@@ -57,6 +58,7 @@ std::vector<std::unique_ptr<MovFinder>> SimMover::CreateMovFinders(Simulation &s
     mov_finders.reserve(1);
 
     mov_finders.push_back(std::make_unique<MovBeyondWall>(sim));
+    mov_finders.push_back(std::make_unique<MovCellAtomPiston>(sim));
 
     return mov_finders;
 }

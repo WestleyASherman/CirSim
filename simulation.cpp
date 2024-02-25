@@ -141,7 +141,7 @@ void Simulation::CreateLockCells(EntitiesById<CellDim> &cell_dims_by_id,
         const CellDim *cell_dim = cell_dims_by_id.Get(
                 cfg.cell_dim_id_, cfg.id_, "CellDim"
         );
-        const GridAtom *grid_atom = grid_atoms_by_id.Get(
+        GridAtom *grid_atom = grid_atoms_by_id.Get(
                 cfg.grid_atom_id_, cfg.id_, "GridAtom"
         );
         lock_cells_.emplace_back(cfg, cell_index, *cell_dim, *grid_atom);

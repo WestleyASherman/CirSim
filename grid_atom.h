@@ -25,6 +25,7 @@ protected:
     const GridAtomCfg &grid_atom_cfg_;
 
 public:
+    const mpf_class mass_;
     Vec pos_;
     Vec vel_;
 };

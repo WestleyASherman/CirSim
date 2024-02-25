@@ -26,6 +26,7 @@ protected:
     const CellAtomCfg &cell_atom_cfg_;
 
 public:
+    const mpf_class mass_;
     std::size_t cell_index_;
     mpf_class pos_;
     mpf_class vel_;

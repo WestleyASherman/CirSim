@@ -19,11 +19,15 @@ class SimCounter;
 class LockCell : public Cell {
 public:
     explicit LockCell(const LockCellCfg &cfg, std::size_t cell_index,
-                      const CellDim &cell_dim, const GridAtom &grid_atom);
+                      const CellDim &cell_dim, GridAtom &grid_atom);
 
     ~LockCell() override;
 
+    [[nodiscard]] const mpf_class &GetPistonMass() const;
+
     [[nodiscard]] mpf_class GetPistonPos() const;
+
+    void SetPistonVel(const mpf_class &vel);
 
     [[nodiscard]] mpf_class GetPistonVel() const;
 
@@ -37,7 +41,7 @@ public:
 
 protected:
     const LockCellCfg &lock_cell_cfg_;
-    const GridAtom &grid_atom_;
+    GridAtom &grid_atom_;
 
 public:
     const mpf_class inner_radius_;

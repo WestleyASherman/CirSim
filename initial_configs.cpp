@@ -23,6 +23,8 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
     std::string cell_outer_radius = "0.5";
     std::string piston_len = "0.3";
 
+    std::string atom_mass = "1.0";
+
     cfg->lock_timers_.reserve(1);
     std::vector<TimeSpan> cell_lock_spans{
             TimeSpan(0, 5)
@@ -59,13 +61,19 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
     );
 
     cfg->cell_atoms_.reserve(1);
-    cfg->cell_atoms_.emplace_back(cell_atom_id,
-                                  0, "0.4", "0.01");
+    cfg->cell_atoms_.emplace_back(
+            cell_atom_id,
+            atom_mass, 0,
+            "0.4", "0.01"
+    );
 
     cfg->grid_atoms_.reserve(1);
-    cfg->grid_atoms_.emplace_back(grid_atom_id,
-                                  Vec("0.0", "0.0"),
-                                  Vec("0.001", "0.001"));
+    cfg->grid_atoms_.emplace_back(
+            grid_atom_id,
+            atom_mass,
+            Vec("0.0", "0.0"),
+            Vec("0.001", "0.001")
+    );
 
     return cfg;
 }
