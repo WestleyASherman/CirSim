@@ -10,12 +10,14 @@
 #include "col/col_none.h"
 #include "mov/mov_beyond_wall.h"
 #include "mov/mov_cell_atom_piston.h"
+#include "mov/mov_grid_atom_x.h"
+#include "mov/mov_grid_atom_y.h"
+#include "mpf_const.h"
 
 namespace cirsim {
 
 SimMover::SimMover(Simulation &sim)
-        : zero_("0.0"),
-          sim_(sim),
+        : sim_(sim),
           mov_finders_(CreateMovFinders(sim)),
           col_apply_env_(sim_.counter_) {
 }
@@ -27,18 +29,22 @@ void SimMover::FindAndApplyNextCollision(mpf_class &step_time_remaining) const {
     std::unique_ptr<ColNext> col = std::make_unique<ColNone>(step_time_remaining);
 
     for (const std::unique_ptr<MovFinder> &mov_finder: mov_finders_) {
+        // std::cout << "mov_finder: " << mov_finder->FinderName() << ": begin" << std::endl;
         mov_finder->NextCollision(col);
+        // std::cout << "mov_finder: " << mov_finder->FinderName() << ": end" << std::endl;
     }
 
     if (col->next_collision_time_ < step_time_remaining) {
         //std::cout << "collision <= remaining: "
         //          << col->next_collision_time_ << " "
-        //          << step_time_remaining << std::endl;
+        //          << step_time_remaining << " "
+        //          << col->ColName()
+        //          << std::endl;
         MovePositionsByTimeIncrement(col->next_collision_time_);
         step_time_remaining -= col->next_collision_time_;
     } else {
         MovePositionsByTimeIncrement(step_time_remaining);
-        step_time_remaining = zero_;
+        step_time_remaining = MpfConst::zero();
     }
 
     col->Apply(col_apply_env_);
@@ -59,6 +65,8 @@ std::vector<std::unique_ptr<MovFinder>> SimMover::CreateMovFinders(Simulation &s
 
     mov_finders.push_back(std::make_unique<MovBeyondWall>(sim));
     mov_finders.push_back(std::make_unique<MovCellAtomPiston>(sim));
+    mov_finders.push_back(std::make_unique<MovGridAtomX>(sim));
+    mov_finders.push_back(std::make_unique<MovGridAtomY>(sim));
 
     return mov_finders;
 }

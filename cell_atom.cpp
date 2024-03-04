@@ -18,6 +18,10 @@ CellAtom::CellAtom(const CellAtomCfg &cfg)
 CellAtom::~CellAtom()
 = default;
 
+mpf_class CellAtom::CalcKinEnergy() const {
+    return half_ * mass_ * vel_ * vel_;
+}
+
 void CellAtom::MovePosByTime(const mpf_class &time_increment) {
     pos_ += time_increment * vel_;
 }

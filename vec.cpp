@@ -29,6 +29,18 @@ const mpf_class &Vec::y() const {
     return y_;
 }
 
+mpf_class Vec::lenSq() const {
+    return x_ * x_ + y_ * y_;
+}
+
+Vec Vec::DeriveNegX() const {
+    return Vec(-x_, y_);
+}
+
+Vec Vec::DeriveNegY() const {
+    return Vec(x_, -y_);
+}
+
 Vec Vec::Scale(const mpf_class &scale_factor, const Vec &vec) {
     return Vec(scale_factor * vec.x_, scale_factor * vec.y_);
 }

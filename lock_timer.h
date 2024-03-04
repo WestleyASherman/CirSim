@@ -14,13 +14,25 @@ class SimCounter;
 
 class LockTimer : public Entity {
 public:
-    explicit LockTimer(const LockTimerCfg &cfg);
+    explicit LockTimer(const LockTimerCfg &cfg, const std::size_t &iteration_ref);
 
     ~LockTimer() override;
 
-protected:
-    const LockTimerCfg &lock_timer_cfg_;
+    [[nodiscard]] bool IsCellLocked() const;
 
+    [[nodiscard]] bool IsGridLocked() const;
+
+protected:
+    [[nodiscard]] bool IsIterationWithinSpans(const std::vector<TimeSpan> &spans) const;
+
+    const LockTimerCfg &lock_timer_cfg_;
+    // simulation iteration
+    const std::size_t &iteration_ref_;
+    // cycle iterations
+    const std::size_t n_cycle_iterations_;
+    // spans
+    const std::vector<TimeSpan> cell_lock_spans_;
+    const std::vector<TimeSpan> grid_lock_spans_;
 };
 
 } // namespace cirsim

@@ -19,15 +19,12 @@ public:
 
     virtual ~MovFinder();
 
+    [[nodiscard]] virtual std::string FinderName() const = 0;
+
     virtual void NextCollision(std::unique_ptr<ColNext> &col) = 0;
 
     Simulation &sim_;
 
-    const mpf_class neg_one_;
-    const mpf_class zero_;
-    const mpf_class half_;
-    const mpf_class one_;
-    const mpf_class two_;
     const mpf_class pos_tol_;
 };
 

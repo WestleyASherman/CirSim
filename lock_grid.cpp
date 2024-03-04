@@ -3,13 +3,16 @@
 //
 
 #include "lock_grid.h"
+
 #include "usr_msg_error.h"
+#include "lock_grid_cell.h"
 
 namespace cirsim {
 
-LockGrid::LockGrid(const LockGridCfg &cfg)
+LockGrid::LockGrid(const LockGridCfg &cfg, const LockTimer &lock_timer)
         : Entity(cfg),
           lock_grid_cfg_(cfg),
+          lock_timer_(lock_timer),
           x_boundaries_(CreateBoundaries(cfg.n_cells_x_,
                                          cfg.grid_min_.x(),
                                          cfg.grid_max_.x())),
@@ -42,6 +45,10 @@ const mpf_class &LockGrid::GridMaxY() const {
 
 std::size_t LockGrid::CellIndex(std::size_t index_x, std::size_t index_y) const {
     return index_x * lock_grid_cfg_.n_cells_y_ + index_y;
+}
+
+bool LockGrid::IsLocked() const {
+    return lock_timer_.IsGridLocked();
 }
 
 std::vector<mpf_class> LockGrid::CreateBoundaries(std::size_t n_cells,

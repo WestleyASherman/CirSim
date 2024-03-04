@@ -69,9 +69,9 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
 
     cfg->grid_atoms_.reserve(1);
     cfg->grid_atoms_.emplace_back(
-            grid_atom_id,
+            grid_atom_id, lock_grid_id,
             atom_mass,
-            Vec("0.0", "0.0"),
+            Vec("0.01", "0.01"),
             Vec("0.001", "0.001")
     );
 

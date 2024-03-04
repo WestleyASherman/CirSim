@@ -81,7 +81,6 @@ protected:
     static void FillDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
                         double x_cen, double y_cen, double radius_pix);
 
-    const mpf_class zero_;
     std::vector<MouseRegion> mouse_regions_;
     MouseRegion *mouse_region_;
 };

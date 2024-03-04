@@ -14,7 +14,7 @@ TimeSpan::TimeSpan(std::size_t start, std::size_t end)
 TimeSpan::~TimeSpan()
 = default;
 
-bool TimeSpan::Contains(std::size_t time_point) {
+bool TimeSpan::Contains(std::size_t time_point) const {
     return start_ <= time_point && time_point <= end_;
 }
 

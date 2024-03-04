@@ -15,8 +15,9 @@ public:
 
     virtual ~TimeSpan();
 
-    bool Contains(std::size_t time_point);
+    [[nodiscard]] bool Contains(std::size_t time_point) const;
 
+protected:
     const std::size_t start_;
     const std::size_t end_;
 };

@@ -73,6 +73,7 @@ public:
     // atoms
     std::vector<CellAtom> cell_atoms_;
     std::vector<GridAtom> grid_atoms_;
+    std::vector<Atom *> all_atoms_;
     // composition
     const SimMover mover_;
     const SimCounter counter_;
@@ -83,21 +84,18 @@ protected:
 
     void CreateCellDims();
 
-    void CreateLockCells(EntitiesById<CellDim> &cell_dims_by_id,
+    void CreateLockCells(EntitiesById<LockTimer> lock_timers_by_id,
+                         EntitiesById<CellDim> &cell_dims_by_id,
                          EntitiesById<GridAtom> &grid_atoms_by_id);
 
-    void CreateLockGrids();
+    void CreateLockGrids(EntitiesById<LockTimer> lock_timers_by_id);
 
     void CreateCellAtoms();
 
-    void CreateGridAtoms();
+    void CreateGridAtoms(EntitiesById<LockGrid> lock_grids_by_id);
 
-    // constants
-    const mpf_class neg_one_;
-    const mpf_class zero_;
-    const mpf_class half_;
-    const mpf_class one_;
-    const mpf_class two_;
+    void CreateAllAtoms();
+
     // simulation params
     mpf_class time_step_;
     std::normal_distribution<long double> vel_dist_;

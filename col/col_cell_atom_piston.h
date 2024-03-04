@@ -19,6 +19,8 @@ public:
 
     ~ColCellAtomPiston() override;
 
+    [[nodiscard]] std::string ColName() const override;
+
     void Apply(const ColApplyEnv &env) override;
 
 protected:

@@ -8,19 +8,23 @@
 #include "col_next.h"
 #include "../atom.h"
 #include "../cell_atom.h"
+#include "../lock_cell.h"
 
 namespace cirsim {
 
 class ColGasBeyondMax : public ColNext {
 public:
-    explicit ColGasBeyondMax(mpf_class next_collision_time, CellAtom &cell_atom,
-                             std::size_t cell_index_beyond);
+    explicit ColGasBeyondMax(mpf_class next_collision_time, const LockCell &lock_cell,
+                             CellAtom &cell_atom, std::size_t cell_index_beyond);
 
     ~ColGasBeyondMax() override;
+
+    [[nodiscard]] std::string ColName() const override;
 
     void Apply(const ColApplyEnv &env) override;
 
 protected:
+    const LockCell &lock_cell_;
     CellAtom &cell_atom_;
     const std::size_t cell_index_beyond_;
 };

@@ -8,15 +8,17 @@
 #include <gmpxx.h>
 #include "lock_grid_cfg.h"
 #include "entity.h"
-#include "lock_grid_cell.h"
+#include "lock_timer.h"
 
 namespace cirsim {
+
+class LockGridCell;
 
 class SimCounter;
 
 class LockGrid : public Entity {
 public:
-    explicit LockGrid(const LockGridCfg &cfg);
+    explicit LockGrid(const LockGridCfg &cfg, const LockTimer &lock_timer);
 
     ~LockGrid() override;
 
@@ -30,6 +32,10 @@ public:
 
     [[nodiscard]] std::size_t CellIndex(std::size_t index_x, std::size_t index_y) const;
 
+    [[nodiscard]] bool IsLocked() const;
+
+    // lock timer
+    const LockTimer &lock_timer_;
     // walls
     const std::vector<mpf_class> x_boundaries_;
     const std::vector<mpf_class> y_boundaries_;

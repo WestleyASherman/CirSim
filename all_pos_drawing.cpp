@@ -18,7 +18,6 @@ const double AllPosDrawing::CLIP_Y_MAX = 10.0;
 
 AllPosDrawing::AllPosDrawing(Window &window)
         : PosDrawing(window),
-          zero_("0.0"),
           mouse_regions_{},
           mouse_region_(nullptr) {
     auto mouse_motion_fun
@@ -141,6 +140,10 @@ void AllPosDrawing::DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
              rev_inner_vertex.y(),
              fwd_inner_vertex.y());
 
+    if (lock_cell.IsCellLocked()) {
+        cr->set_source_rgb(1.0, 0.5, 0.0);
+    }
+
     // outer wall
     DrawLine(cr, pix,
              rev_outer_vertex.x(),
@@ -190,7 +193,11 @@ void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
                       cell_min_y, cell_max_y);
     }
 
-    cr->set_source_rgb(0.0, 0.0, 0.4);
+    if (lock_grid.IsLocked()) {
+        cr->set_source_rgb(1.0, 0.5, 0.0);
+    } else {
+        cr->set_source_rgb(0.0, 0.0, 0.4);
+    }
 
     for (const mpf_class &x_boundary: lock_grid.x_boundaries_) {
         double x = x_boundary.get_d();
@@ -238,8 +245,18 @@ void AllPosDrawing::DrawGridAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
 
 void AllPosDrawing::DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
                                  const SimToPix &pix, const GridAtom &grid_atom) {
+    if (grid_atom.grid_cell_ != nullptr) {
+        const LockGridCell &grid_cell = *(grid_atom.grid_cell_);
+        const VecDbl cell_min(grid_cell.cell_min_);
+        const VecDbl cell_max(grid_cell.cell_max_);
+        cr->set_source_rgb(0.0, 0.2, 1.0);
+        FillRectangle(
+                cr, pix,
+                cell_min.x(), cell_max.x(),
+                cell_min.y(), cell_max.y()
+        );
+    }
     VecDbl pos(grid_atom.pos_);
-
     cr->set_source_rgb(1.0, 0.0, 0.0);
     FillDot(cr, pix, pos.x(), pos.y(), 1.0);
 }

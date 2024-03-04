@@ -8,6 +8,7 @@
 #include "config.h"
 #include "configs.h"
 #include "simulation.h"
+#include "mpf_const.h"
 
 int main(int argc, char *argv[]) {
 
@@ -22,6 +23,7 @@ int main(int argc, char *argv[]) {
                         : cirsim::Configs::UNDEFINED_CONFIG_ID;
 
         mpf_set_default_prec(cirsim::Config::NUMERIC_PRECISION);
+        cirsim::MpfConst::init();
 
         cirsim::Simulation simulation(cfg_file_name, config_id);
 

@@ -5,6 +5,7 @@
 #ifndef CIRSIM_ATOM_H
 #define CIRSIM_ATOM_H
 
+#include <gmpxx.h>
 #include "atom_cfg.h"
 #include "entity.h"
 
@@ -18,9 +19,12 @@ public:
 
     ~Atom() override;
 
+    [[nodiscard]] virtual mpf_class CalcKinEnergy() const = 0;
+
 protected:
     const AtomCfg &atom_cfg_;
 
+    const mpf_class half_;
 };
 
 } // namespace cirsim

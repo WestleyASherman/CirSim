@@ -12,11 +12,12 @@ namespace cirsim {
 
 class GridAtomCfg : public AtomCfg {
 public:
-    explicit GridAtomCfg(std::string id, std::string mass,
-                         const Vec &pos, const Vec &vel);
+    explicit GridAtomCfg(std::string id, std::string lock_grid_id,
+                         std::string mass, const Vec &pos, const Vec &vel);
 
     ~GridAtomCfg() override;
 
+    const std::string lock_grid_id_;
     const std::string mass_;
     const Vec pos_;
     const Vec vel_;

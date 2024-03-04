@@ -16,6 +16,8 @@ public:
 
     ~MovBeyondWall() override;
 
+    [[nodiscard]] std::string FinderName() const override;
+
     void NextCollision(std::unique_ptr<ColNext> &col) override;
 };
 

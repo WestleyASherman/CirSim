@@ -19,6 +19,10 @@ ColCellAtomPiston::ColCellAtomPiston(mpf_class next_collision_time, CellAtom &ce
 ColCellAtomPiston::~ColCellAtomPiston()
 = default;
 
+std::string ColCellAtomPiston::ColName() const {
+    return "ColCellAtomPiston";
+}
+
 void ColCellAtomPiston::Apply(const ColApplyEnv &env) {
     const mpf_class &cell_atom_mass = cell_atom_.mass_;
     const mpf_class &piston_mass = lock_cell_.GetPistonMass();

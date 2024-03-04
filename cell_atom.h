@@ -20,6 +20,8 @@ public:
 
     ~CellAtom() override;
 
+    [[nodiscard]] mpf_class CalcKinEnergy() const override;
+
     void MovePosByTime(const mpf_class &time_increment);
 
 protected:

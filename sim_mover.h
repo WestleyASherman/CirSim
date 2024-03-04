@@ -27,7 +27,6 @@ protected:
 
     static std::vector<std::unique_ptr<MovFinder>> CreateMovFinders(Simulation &sim);
 
-    const mpf_class zero_;
     Simulation &sim_;
     const std::vector<std::unique_ptr<MovFinder>> mov_finders_;
     const ColApplyEnv col_apply_env_;

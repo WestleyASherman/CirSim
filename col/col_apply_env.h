@@ -17,12 +17,6 @@ public:
 
     virtual ~ColApplyEnv();
 
-    const mpf_class neg_one_;
-    const mpf_class zero_;
-    const mpf_class half_;
-    const mpf_class one_;
-    const mpf_class two_;
-    //
     const SimCounter &sim_counter_;
 };
 

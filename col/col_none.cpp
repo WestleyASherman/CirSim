@@ -15,6 +15,10 @@ ColNone::ColNone(mpf_class next_collision_time)
 ColNone::~ColNone()
 = default;
 
+std::string ColNone::ColName() const {
+    return "ColNone";
+}
+
 void ColNone::Apply(const ColApplyEnv &env) {
     // Do nothing
 }

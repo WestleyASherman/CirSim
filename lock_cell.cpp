@@ -6,10 +6,12 @@
 
 namespace cirsim {
 
-LockCell::LockCell(const LockCellCfg &cfg, std::size_t cell_index,
-                   const CellDim &cell_dim, GridAtom &grid_atom)
+LockCell::LockCell(const LockCellCfg &cfg, const LockTimer &lock_timer,
+                   std::size_t cell_index, const CellDim &cell_dim,
+                   GridAtom &grid_atom)
         : Cell(cfg),
           lock_cell_cfg_(cfg),
+          lock_timer_(lock_timer),
           grid_atom_(grid_atom),
           inner_radius_(cfg.inner_radius_),
           outer_radius_(cfg.outer_radius_),
@@ -26,6 +28,10 @@ LockCell::LockCell(const LockCellCfg &cfg, std::size_t cell_index,
 
 LockCell::~LockCell()
 = default;
+
+[[nodiscard]] bool LockCell::IsCellLocked() const {
+    return lock_timer_.IsCellLocked();
+}
 
 [[nodiscard]] const mpf_class &LockCell::GetPistonMass() const {
     return grid_atom_.mass_;

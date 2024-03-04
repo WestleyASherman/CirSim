@@ -21,6 +21,12 @@ public:
 
     [[nodiscard]] const mpf_class &y() const;
 
+    [[nodiscard]] mpf_class lenSq() const;
+
+    [[nodiscard]] Vec DeriveNegX() const;
+
+    [[nodiscard]] Vec DeriveNegY() const;
+
     static Vec Scale(const mpf_class &scale_factor, const Vec &vec);
 
     static Vec Add(const Vec &v1, const Vec &v2);
