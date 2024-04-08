@@ -8,11 +8,12 @@
 
 namespace cirsim {
 
-CellAtomCfg::CellAtomCfg(std::string id, std::string mass, std::size_t cell_index,
+CellAtomCfg::CellAtomCfg(std::string id, std::string mass,
+                         std::string starting_cell_id,
                          std::string pos, std::string vel)
         : AtomCfg(std::move(id)),
           mass_(std::move(mass)),
-          cell_index_(cell_index),
+          starting_cell_id_(std::move(starting_cell_id)),
           pos_(std::move(pos)),
           vel_(std::move(vel)) {
 }

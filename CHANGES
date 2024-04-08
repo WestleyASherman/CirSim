@@ -1,5 +1,29 @@
 
 #####################
+#  2024 Mar 31 Sun  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240331A.tgz cirsim/
+
+#####################
+#  2024 Mar 09 Sat  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240309A.tgz cirsim/
+
+#####################
+#  2024 Mar 03 Sun  #
+#####################
+
+! Finished up initial collisions and lock timer
+! Still need histogram
+
+! Backup
+$ tar czvf arcv/cirsim240303A.tgz cirsim/
+
+#####################
 #  2024 Feb 24 Sat  #
 #####################
 

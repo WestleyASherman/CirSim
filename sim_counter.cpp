@@ -9,19 +9,16 @@
 namespace cirsim {
 
 SimCounter::SimCounter(Simulation &sim)
-        : sim_(sim),
-        // constants
-          neg_one_("-1.0"),
-          zero_("0.0"),
-          half_("0.5"),
-          one_("1.0") {
+        : sim_(sim) {
 }
 
 SimCounter::~SimCounter()
 = default;
 
 void SimCounter::CountTimeStep() const {
-
+    for (BinGrid &bin_grid: sim_.bin_grids_) {
+        bin_grid.CountTimeStep();
+    }
 }
 
 } // namespace cirsim

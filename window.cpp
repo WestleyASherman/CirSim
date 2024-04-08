@@ -12,9 +12,7 @@
 #include "usr_msg_error.h"
 #include "configs.h"
 #include "application.h"
-//#include "trace_plot_factory.h"
-//#include "hist_plot_factory.h"
-//#include "seq_plot_factory.h"
+#include "plot_factory.h"
 
 namespace cirsim {
 
@@ -62,33 +60,17 @@ Window::Window(Application &application)
     scrolled_window_.add(text_view_);
     scrolled_window_.set_policy(Gtk::POLICY_AUTOMATIC, Gtk::POLICY_AUTOMATIC);
 
-    //TracePlotFactory tracePlotFactory(application_.simulation_);
-    //for (const std::shared_ptr<TracePlot> &trace: tracePlotFactory.CreateAtomKinPlots()) {
-    //    trace_plots_.push_back(trace);
-    //}
-
-    //SeqPlotFactory seqPlotFactory(application_.simulation_);
-    //for (const std::shared_ptr<SeqPlot> &seq_plot: seqPlotFactory.CreateFlowCellPlots()) {
-    //    seq_plots_.push_back(seq_plot);
-    //}
-
-    //HistPlotFactory histPlotFactory(application_.simulation_);
-    //for (const std::shared_ptr<HistPlot> &hist: histPlotFactory.CreateAtomKinPlots()) {
-    //    hist_plots_.push_back(hist);
-    //}
+    PlotFactory plot_factory(*this, application.simulation_);
+    for (const std::shared_ptr<GridCountPlot> &plot: plot_factory.CreateGridCountPlots()) {
+        grid_count_plots_.emplace_back(plot);
+    }
 
     main_notebook_.set_scrollable(true);
     main_notebook_.append_page(all_pos_drawing_, "Positions");
     main_notebook_.append_page(scrolled_window_, "Text");
-    //for (const std::shared_ptr<TracePlot> &trace_plot: trace_plots_) {
-    //    main_notebook_.append_page(*trace_plot, trace_plot->label_);
-    //}
-    //for (const std::shared_ptr<SeqPlot> &seq_plot: seq_plots_) {
-    //    main_notebook_.append_page(*seq_plot, seq_plot->label_);
-    //}
-    //for (const std::shared_ptr<HistPlot> &hists: hist_plots_) {
-    //    main_notebook_.append_page(*hists, hists->label_);
-    //}
+    for (const std::shared_ptr<GridCountPlot> &plot: grid_count_plots_) {
+        main_notebook_.append_page(*plot, plot->GetName());
+    }
 
     control_box_.pack_start(step_button_, Gtk::PACK_EXPAND_PADDING);
     control_box_.pack_start(steps_combobox_, Gtk::PACK_EXPAND_PADDING);

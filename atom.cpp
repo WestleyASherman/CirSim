@@ -8,8 +8,7 @@ namespace cirsim {
 
 Atom::Atom(const AtomCfg &cfg)
         : Entity(cfg),
-          atom_cfg_(cfg),
-          half_("0.5") {
+          atom_cfg_(cfg) {
 }
 
 Atom::~Atom()

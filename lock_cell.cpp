@@ -7,12 +7,13 @@
 namespace cirsim {
 
 LockCell::LockCell(const LockCellCfg &cfg, const LockTimer &lock_timer,
-                   std::size_t cell_index, const CellDim &cell_dim,
-                   GridAtom &grid_atom)
+                   const CellDim &cell_dim, GridAtom &grid_atom,
+                   std::size_t cell_index)
         : Cell(cfg),
           lock_cell_cfg_(cfg),
           lock_timer_(lock_timer),
           grid_atom_(grid_atom),
+          cell_index_(cell_index),
           inner_radius_(cfg.inner_radius_),
           outer_radius_(cfg.outer_radius_),
           piston_len_(cfg.piston_len_),
@@ -23,6 +24,7 @@ LockCell::LockCell(const LockCellCfg &cfg, const LockTimer &lock_timer,
           cell_inner_midpoint_(cell_dim.GetCellMidpoint(cell_index, inner_radius_)),
           cell_outer_midpoint_(cell_dim.GetCellMidpoint(cell_index, outer_radius_)),
           piston_dir_(cell_dim.GetPistonDir(cell_index)),
+          piston_rot_(Mtx(piston_dir_)),
           piston_rod_(cell_dim.GetPistonRod(cell_index, piston_len_)) {
 }
 
@@ -43,8 +45,18 @@ mpf_class LockCell::GetPistonPos() const {
 }
 
 void LockCell::SetPistonVel(const mpf_class &vel) {
-    const mpf_class increment = vel - Vec::Dot(piston_dir_, grid_atom_.vel_);
-    grid_atom_.vel_ = Vec::Scale(increment, piston_dir_);
+    const mpf_class speed_delta = vel - Vec::Dot(piston_dir_, grid_atom_.vel_);
+    Vec vel_delta = Vec::Scale(speed_delta, piston_dir_);
+    grid_atom_.vel_ = Vec::Add(grid_atom_.vel_, vel_delta);
+    //if (grid_atom_.vel_.x() > mpf_class(1e20) || grid_atom_.vel_.y() > mpf_class(1e20)) {
+    //    std::ostringstream ss;
+    //    ss << "LockCell.SetPistonVel(vel=" << vel << "): "
+    //       << " grid_atom.vel.x=" << grid_atom_.vel_.x()
+    //       << " grid_atom.vel.y=" << grid_atom_.vel_.y()
+    //       << " piston_dir.x=" << piston_dir_.x()
+    //       << " piston_dir.y=" << piston_dir_.y();
+    //    throw UsrMsgError(ss.str());
+    //}
 }
 
 mpf_class LockCell::GetPistonVel() const {

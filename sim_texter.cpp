@@ -4,7 +4,10 @@
 
 #include "sim_texter.h"
 
+#include "simulation.h"
+
 #include <sstream>
+#include <iomanip>
 
 namespace cirsim {
 
@@ -18,6 +21,24 @@ SimTexter::~SimTexter()
 std::string SimTexter::Text() const {
     std::stringstream ss;
 
+    int count_width = 7;
+    for (BinGrid &bin_grid: sim_.bin_grids_) {
+        ss << bin_grid.GetName() << std::endl;
+        ss << "   :";
+        for (std::size_t index_x = 0; index_x < bin_grid.n_cells_x_; ++index_x) {
+            ss << " " << std::setw(count_width) << index_x;
+        }
+        ss << std::endl;
+        for (long index_y = (long) bin_grid.n_cells_y_ - 1; index_y >= 0; --index_y) {
+            ss << std::setw(3) << index_y << ":";
+            for (std::size_t index_x = 0; index_x < bin_grid.n_cells_x_; ++index_x) {
+                GridBin &grid_bin = bin_grid.GetBin(index_x, index_y);
+                ss << " " << std::setw(count_width) << grid_bin.count_;
+            }
+            ss << std::endl;
+        }
+        ss << std::endl;
+    }
     return ss.str();
 }
 

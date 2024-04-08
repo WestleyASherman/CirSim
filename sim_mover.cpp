@@ -38,7 +38,8 @@ void SimMover::FindAndApplyNextCollision(mpf_class &step_time_remaining) const {
         //std::cout << "collision <= remaining: "
         //          << col->next_collision_time_ << " "
         //          << step_time_remaining << " "
-        //          << col->ColName()
+        //          << col->ColName() << " "
+        //          << col->ColDetails()
         //          << std::endl;
         MovePositionsByTimeIncrement(col->next_collision_time_);
         step_time_remaining -= col->next_collision_time_;

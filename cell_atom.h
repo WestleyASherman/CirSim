@@ -9,6 +9,7 @@
 #include "atom_cfg.h"
 #include "cell_atom_cfg.h"
 #include "atom.h"
+#include "lock_cell.h"
 
 namespace cirsim {
 
@@ -16,7 +17,7 @@ class SimCounter;
 
 class CellAtom : public Atom {
 public:
-    explicit CellAtom(const CellAtomCfg &cfg);
+    explicit CellAtom(const CellAtomCfg &cfg, LockCell *lock_cell);
 
     ~CellAtom() override;
 
@@ -29,7 +30,7 @@ protected:
 
 public:
     const mpf_class mass_;
-    std::size_t cell_index_;
+    LockCell *lock_cell_;
     mpf_class pos_;
     mpf_class vel_;
 };

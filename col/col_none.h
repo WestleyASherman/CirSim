@@ -17,6 +17,8 @@ public:
 
     [[nodiscard]] std::string ColName() const override;
 
+    [[nodiscard]] std::string ColDetails() const override;
+
     void Apply(const ColApplyEnv &env) override;
 };
 

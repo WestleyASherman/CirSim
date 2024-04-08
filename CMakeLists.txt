@@ -66,7 +66,26 @@ add_executable(cirsim_window main_window.cpp
         mov/mov_grid_atom_y.cpp
         mov/mov_grid_atom_y.h
         col/col_grid_atom_y.cpp
-        col/col_grid_atom_y.h)
+        col/col_grid_atom_y.h
+        bin_grid.cpp
+        bin_grid.h
+        grid_bin.cpp
+        grid_bin.h
+        bin_grid_cfg.cpp
+        bin_grid_cfg.h
+        grid_plot.cpp
+        grid_plot.h
+        grid_count_plot.cpp
+        grid_count_plot.h
+        plot.cpp
+        plot.h
+        plot_factory.cpp
+        plot_factory.h
+        rgb_color.cpp
+        rgb_color.h
+        mtx.cpp
+        mtx.h
+)
 add_executable(cirsim_cmdline main_cmdline.cpp
         atom.cpp atom.h
         atom_cfg.cpp atom_cfg.h
@@ -115,7 +134,15 @@ add_executable(cirsim_cmdline main_cmdline.cpp
         mov/mov_grid_atom_y.cpp
         mov/mov_grid_atom_y.h
         col/col_grid_atom_y.cpp
-        col/col_grid_atom_y.h)
+        col/col_grid_atom_y.h
+        bin_grid.cpp
+        bin_grid.h
+        grid_bin.cpp
+        grid_bin.h
+        bin_grid_cfg.cpp
+        bin_grid_cfg.h
+        mtx.cpp
+        mtx.h)
 add_executable(cirsim_test main_test.cpp)
 
 target_link_libraries(cirsim_window ${GTKMM_LIBRARIES} ${GMPXX_LIBRARIES})

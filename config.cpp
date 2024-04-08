@@ -26,7 +26,8 @@ Config::Config(const std::string &filename)
           lock_cells_(),
           lock_grids_(),
           cell_atoms_(),
-          grid_atoms_() {
+          grid_atoms_(),
+          bin_grids_() {
 
     ReadConfigFile(filename);
 }

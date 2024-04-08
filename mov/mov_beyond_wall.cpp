@@ -27,17 +27,18 @@ void MovBeyondWall::NextCollision(std::unique_ptr<ColNext> &col) {
     // cell atoms beyond wall (max)
 
     for (CellAtom &cell_atom: sim_.cell_atoms_) {
-        const std::size_t cell_index = cell_atom.cell_index_;
-        const LockCell &lock_cell = sim_.lock_cells_[cell_index];
+        const LockCell &lock_cell = *(cell_atom.lock_cell_);
 
         const mpf_class &vel = cell_atom.vel_;
         if (vel > zero) {
             const mpf_class time((lock_cell.outer_radius_ - cell_atom.pos_) / vel);
             if (time < col->next_collision_time_) {
-                std::size_t cell_index_beyond = (cell_index + 1) % sim_.lock_cells_.size();
+                std::size_t n_lock_cells = sim_.lock_cells_.size();
+                std::size_t cell_index_beyond = (lock_cell.cell_index_ + 1) % n_lock_cells;
+                LockCell *lock_cell_beyond = &(sim_.lock_cells_[cell_index_beyond]);
                 col = std::make_unique<ColGasBeyondMax>(
                         std::max(time, zero),
-                        lock_cell, cell_atom, cell_index_beyond
+                        lock_cell, cell_atom, lock_cell_beyond
                 );
             }
         }

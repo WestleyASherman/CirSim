@@ -11,6 +11,7 @@
 #include "vec_dbl.h"
 #include "cell_dim.h"
 #include "grid_atom.h"
+#include "mtx.h"
 
 namespace cirsim {
 
@@ -19,8 +20,8 @@ class SimCounter;
 class LockCell : public Cell {
 public:
     explicit LockCell(const LockCellCfg &cfg, const LockTimer &lock_timer,
-                      std::size_t cell_index, const CellDim &cell_dim,
-                      GridAtom &grid_atom);
+                      const CellDim &cell_dim, GridAtom &grid_atom,
+                      std::size_t cell_index);
 
     ~LockCell() override;
 
@@ -48,6 +49,7 @@ protected:
     GridAtom &grid_atom_;
 
 public:
+    const std::size_t cell_index_;
     const mpf_class inner_radius_;
     const mpf_class outer_radius_;
     const mpf_class piston_len_;
@@ -58,6 +60,7 @@ public:
     const Vec cell_inner_midpoint_;
     const Vec cell_outer_midpoint_;
     const Vec piston_dir_;
+    const Mtx piston_rot_;
     const Vec piston_rod_;
 };
 

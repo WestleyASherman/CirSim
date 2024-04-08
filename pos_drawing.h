@@ -24,7 +24,35 @@ public:
 protected:
     SimToPix EstablishSimToPix();
 
-    static void DrawBackground(const Cairo::RefPtr<Cairo::Context> &cr, SimToPix &pix);
+    static void DrawBackground(const Cairo::RefPtr<Cairo::Context> &cr,
+                               SimToPix &pix);
+
+    static void DrawLineHrz(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x_min, double x_max, double y);
+
+    static void DrawLineVrt(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                            double x, double y_min, double y_max);
+
+    static void DrawLine(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                         double x1, double x2, double y1, double y2);
+
+    static void PathRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+    static void DrawRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+    static void FillRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                              double x_min, double x_max, double y_min, double y_max);
+
+    static void PathDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
+
+    static void DrawDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
+
+    static void FillDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
+                        double x_cen, double y_cen, double radius_pix);
 
     Window &window_;
 };

@@ -4,8 +4,10 @@
 
 #include "col_cell_atom_piston.h"
 #include "col_vel_pair.h"
+#include "../usr_msg_error.h"
 
 #include <utility>
+#include <sstream>
 
 namespace cirsim {
 
@@ -23,6 +25,15 @@ std::string ColCellAtomPiston::ColName() const {
     return "ColCellAtomPiston";
 }
 
+std::string ColCellAtomPiston::ColDetails() const {
+    std::ostringstream ss;
+    ss << "("
+       << " cell_atom_pos=" << cell_atom_.pos_
+       << " cell_atom_vel=" << cell_atom_.vel_
+       << ")";
+    return ss.str();
+}
+
 void ColCellAtomPiston::Apply(const ColApplyEnv &env) {
     const mpf_class &cell_atom_mass = cell_atom_.mass_;
     const mpf_class &piston_mass = lock_cell_.GetPistonMass();
@@ -36,6 +47,15 @@ void ColCellAtomPiston::Apply(const ColApplyEnv &env) {
                 cell_atom_mass, piston_mass,
                 cell_atom_.vel_, piston_vel
         );
+        //if (vel_pair.v1_ > mpf_class(1e20) || vel_pair.v2_ > mpf_class(1e20)) {
+        //    std::ostringstream ss;
+        //    ss << "ColCellAtomPiston.Apply():"
+        //       << " cel_atom.vel=" << cell_atom_.vel_
+        //       << " piston_vel=" << piston_vel
+        //       << " vel_pair.v1=" << vel_pair.v1_
+        //       << " vel_pair.v2=" << vel_pair.v2_;
+        //    throw UsrMsgError(ss.str());
+        //}
         cell_atom_.vel_ = vel_pair.v1_;
         lock_cell_.SetPistonVel(vel_pair.v2_);
     }

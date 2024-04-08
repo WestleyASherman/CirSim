@@ -55,10 +55,12 @@ Simulation::Simulation(const std::string &cfg_file_name, int config_id)
     CreateLockCells(lock_timers_by_id, cell_dims_by_id, grid_atoms_by_id);
     EntitiesById<LockCell> lock_cells_by_id(lock_cells_);
 
-    CreateCellAtoms();
+    CreateCellAtoms(lock_cells_by_id);
     EntitiesById<CellAtom> cell_atoms_by_id(cell_atoms_);
 
     CreateAllAtoms();
+
+    CreateBinGrids(cell_atoms_by_id, grid_atoms_by_id);
 }
 
 Simulation::~Simulation()
@@ -144,7 +146,7 @@ void Simulation::CreateLockCells(EntitiesById<LockTimer> lock_timers_by_id,
         GridAtom *grid_atom = grid_atoms_by_id.Get(
                 cfg.grid_atom_id_, cfg.id_, "GridAtom"
         );
-        lock_cells_.emplace_back(cfg, *lock_timer, cell_index, *cell_dim, *grid_atom);
+        lock_cells_.emplace_back(cfg, *lock_timer, *cell_dim, *grid_atom, cell_index);
     }
 }
 
@@ -164,10 +166,14 @@ void Simulation::CreateLockGrids(EntitiesById<LockTimer> lock_timers_by_id) {
     }
 }
 
-void Simulation::CreateCellAtoms() {
+void Simulation::CreateCellAtoms(EntitiesById<LockCell> lock_cells_by_id) {
     cell_atoms_.reserve(cfg_->cell_atoms_.size());
     for (const CellAtomCfg &cell_atom_cfg: cfg_->cell_atoms_) {
-        cell_atoms_.emplace_back(cell_atom_cfg);
+        const std::string &lock_cell_id = cell_atom_cfg.starting_cell_id_;
+        LockCell *lock_cell = lock_cells_by_id.Get(
+                lock_cell_id, cell_atom_cfg.id_, "LockCell"
+        );
+        cell_atoms_.emplace_back(cell_atom_cfg, lock_cell);
     }
 }
 
@@ -192,6 +198,35 @@ void Simulation::CreateAllAtoms() {
     }
     for (GridAtom &grid_atom: grid_atoms_) {
         all_atoms_.push_back(&grid_atom);
+    }
+}
+
+void Simulation::CreateBinGrids(EntitiesById<CellAtom> &cell_atoms_by_id,
+                                EntitiesById<GridAtom> &grid_atoms_by_id) {
+    bin_grids_.reserve(cfg_->bin_grids_.size());
+    for (const BinGridCfg &bin_grid_cfg: cfg_->bin_grids_) {
+
+        const std::vector<std::string> &cell_atom_ids = bin_grid_cfg.cell_atom_ids_;
+        std::vector<CellAtom *> cell_atoms;
+        cell_atoms.reserve(cell_atom_ids.size());
+        for (const std::string &cell_atom_id: cell_atom_ids) {
+            CellAtom *cell_atom = cell_atoms_by_id.Get(
+                    cell_atom_id, bin_grid_cfg.id_, "CellAtom"
+            );
+            cell_atoms.emplace_back(cell_atom);
+        }
+
+        const std::vector<std::string> &grid_atom_ids = bin_grid_cfg.grid_atom_ids_;
+        std::vector<GridAtom *> grid_atoms;
+        grid_atoms.reserve(grid_atom_ids.size());
+        for (const std::string &grid_atom_id: grid_atom_ids) {
+            GridAtom *grid_atom = grid_atoms_by_id.Get(
+                    grid_atom_id, bin_grid_cfg.id_, "GridAtom"
+            );
+            grid_atoms.emplace_back(grid_atom);
+        }
+
+        bin_grids_.emplace_back(bin_grid_cfg, cell_atoms, grid_atoms);
     }
 }
 

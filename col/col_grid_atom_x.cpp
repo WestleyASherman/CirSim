@@ -8,6 +8,7 @@
 #include "../mpf_const.h"
 
 #include <utility>
+#include <sstream>
 
 namespace cirsim {
 
@@ -21,6 +22,19 @@ ColGridAtomX::~ColGridAtomX()
 
 std::string ColGridAtomX::ColName() const {
     return "ColGridAtomX";
+}
+
+std::string ColGridAtomX::ColDetails() const {
+    std::ostringstream ss;
+    ss << "("
+       << " cell.x=" << grid_atom_.grid_cell_->cell_index_x_
+       << " cell.y=" << grid_atom_.grid_cell_->cell_index_y_
+       << " pos.x=" << grid_atom_.pos_.x()
+       << " pos.y=" << grid_atom_.pos_.y()
+       << " vel.x=" << grid_atom_.vel_.x()
+       << " vel.y=" << grid_atom_.vel_.y()
+       << ")";
+    return ss.str();
 }
 
 void ColGridAtomX::Apply(const ColApplyEnv &env) {

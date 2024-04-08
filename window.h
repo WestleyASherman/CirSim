@@ -19,6 +19,7 @@
 
 #include "simulation.h"
 #include "all_pos_drawing.h"
+#include "grid_count_plot.h"
 //#include "trace_plot.h"
 //#include "hist_plot.h"
 //#include "seq_plot.h"
@@ -83,6 +84,7 @@ protected:
     // idle connection (iterator)
     std::stack<sigc::connection> idle_connections_;
     AllPosDrawing all_pos_drawing_;
+    std::vector<std::shared_ptr<GridCountPlot>> grid_count_plots_;
     //std::vector<std::shared_ptr<TracePlot>> trace_plots_;
     //std::vector<std::shared_ptr<SeqPlot>> seq_plots_;
     //std::vector<std::shared_ptr<HistPlot>> hist_plots_;

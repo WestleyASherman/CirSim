@@ -21,12 +21,6 @@ public:
 
 protected:
     Simulation &sim_;
-
-    // constants
-    const mpf_class neg_one_;
-    const mpf_class zero_;
-    const mpf_class half_;
-    const mpf_class one_;
 };
 
 } // namespace cirsim

@@ -24,7 +24,6 @@ public:
 protected:
     const AtomCfg &atom_cfg_;
 
-    const mpf_class half_;
 };
 
 } // namespace cirsim

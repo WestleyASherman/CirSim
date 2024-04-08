@@ -22,6 +22,7 @@
 #include "cell_atom.h"
 #include "grid_atom.h"
 #include "entities_by_id.h"
+#include "bin_grid.h"
 
 namespace cirsim {
 
@@ -74,6 +75,8 @@ public:
     std::vector<CellAtom> cell_atoms_;
     std::vector<GridAtom> grid_atoms_;
     std::vector<Atom *> all_atoms_;
+    // counting bins
+    std::vector<BinGrid> bin_grids_;
     // composition
     const SimMover mover_;
     const SimCounter counter_;
@@ -90,11 +93,14 @@ protected:
 
     void CreateLockGrids(EntitiesById<LockTimer> lock_timers_by_id);
 
-    void CreateCellAtoms();
+    void CreateCellAtoms(EntitiesById<LockCell> lock_cells_by_id);
 
     void CreateGridAtoms(EntitiesById<LockGrid> lock_grids_by_id);
 
     void CreateAllAtoms();
+
+    void CreateBinGrids(EntitiesById<CellAtom> &cell_atoms_by_id,
+                        EntitiesById<GridAtom> &grid_atoms_by_id);
 
     // simulation params
     mpf_class time_step_;

@@ -13,6 +13,7 @@
 #include "lock_grid_cfg.h"
 #include "cell_atom_cfg.h"
 #include "grid_atom_cfg.h"
+#include "bin_grid_cfg.h"
 
 namespace cirsim {
 
@@ -37,6 +38,7 @@ public:
     std::vector<LockGridCfg> lock_grids_;
     std::vector<CellAtomCfg> cell_atoms_;
     std::vector<GridAtomCfg> grid_atoms_;
+    std::vector<BinGridCfg> bin_grids_;
 
 protected:
     void ReadConfigFile(const std::string &cfg_file_name);

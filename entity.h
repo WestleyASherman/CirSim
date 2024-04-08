@@ -18,7 +18,7 @@ public:
 
     virtual ~Entity();
 
-    std::string GetId();
+    [[nodiscard]] std::string GetId() const;
 
 protected:
     const EntityCfg &entity_cfg_;

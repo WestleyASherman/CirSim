@@ -15,9 +15,16 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
 
     std::string lock_timer_id = "LockTimer";
     std::string cell_dim_id = "CellDim";
+    std::string lock_cell_base_id = "LockCell";
+    std::string starting_cell_id = Configs::CreateId(lock_cell_base_id, 0);
     std::string lock_grid_id = "LockGrid";
     std::string cell_atom_id = "CellAtom";
     std::string grid_atom_id = "GridAtom";
+    std::string bin_grid_id = "BinGrid";
+    std::vector<std::string> cell_atom_ids{cell_atom_id};
+    std::vector<std::string> grid_atom_ids{grid_atom_id};
+
+    std::string bin_grid_name = "Grid";
 
     std::string cell_inner_radius = "0.2";
     std::string cell_outer_radius = "0.5";
@@ -42,7 +49,7 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
 
     cfg->lock_cells_.reserve(n_cells);
     for (std::size_t cell_index = 0; cell_index < n_cells; ++cell_index) {
-        std::string cell_id = Configs::CreateId("LockCell", cell_index);
+        std::string cell_id = Configs::CreateId(lock_cell_base_id, cell_index);
         cfg->lock_cells_.emplace_back(
                 cell_id, cell_index,
                 lock_timer_id, cell_dim_id, grid_atom_id,
@@ -63,7 +70,7 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
     cfg->cell_atoms_.reserve(1);
     cfg->cell_atoms_.emplace_back(
             cell_atom_id,
-            atom_mass, 0,
+            atom_mass, starting_cell_id,
             "0.4", "0.01"
     );
 
@@ -73,6 +80,15 @@ std::unique_ptr<Config> InitialConfigs::Create0(const std::string &cfg_file_name
             atom_mass,
             Vec("0.01", "0.01"),
             Vec("0.001", "0.001")
+    );
+
+    cfg->bin_grids_.reserve(1);
+    cfg->bin_grids_.emplace_back(
+            bin_grid_id, bin_grid_name,
+            cell_atom_ids, grid_atom_ids,
+            10, 10,
+            Vec("-0.1", "-0.1"),
+            Vec("0.1", "0.1")
     );
 
     return cfg;

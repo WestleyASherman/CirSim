@@ -4,6 +4,7 @@
 
 #include "grid_atom.h"
 #include "usr_msg_error.h"
+#include "mpf_const.h"
 
 namespace cirsim {
 
@@ -20,7 +21,7 @@ GridAtom::~GridAtom()
 = default;
 
 mpf_class GridAtom::CalcKinEnergy() const {
-    return half_ * mass_ * vel_.lenSq();
+    return MpfConst::half() * mass_ * vel_.lenSq();
 }
 
 void GridAtom::MovePosByTime(const mpf_class &time_increment) {

@@ -213,7 +213,7 @@ void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
 void AllPosDrawing::DrawCellAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
                                   const SimToPix &pix, const Simulation &simulation) {
     for (const CellAtom &cell_atom: simulation.cell_atoms_) {
-        const LockCell &lock_cell = simulation.lock_cells_[cell_atom.cell_index_];
+        const LockCell &lock_cell = *(cell_atom.lock_cell_);
         DrawCellAtom(cr, pix, cell_atom, lock_cell);
     }
 }
@@ -259,68 +259,6 @@ void AllPosDrawing::DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
     VecDbl pos(grid_atom.pos_);
     cr->set_source_rgb(1.0, 0.0, 0.0);
     FillDot(cr, pix, pos.x(), pos.y(), 1.0);
-}
-
-void AllPosDrawing::DrawLineHrz(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                                double x_min, double x_max, double y) {
-    DrawLine(cr, pix, x_min, x_max, y, y);
-}
-
-void AllPosDrawing::DrawLineVrt(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                                double x, double y_min, double y_max) {
-    DrawLine(cr, pix, x, x, y_min, y_max);
-}
-
-void AllPosDrawing::DrawLine(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                             double x1, double x2, double y1, double y2) {
-    cr->move_to(pix.x(x1), pix.y(y1));
-    cr->line_to(pix.x(x2), pix.y(y2));
-    cr->stroke();
-}
-
-void AllPosDrawing::PathRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                                  double x_min, double x_max, double y_min, double y_max) {
-    double x_min_pix = pix.x(x_min);
-    double x_max_pix = pix.x(x_max);
-    double y_min_pix = pix.y(y_min);
-    double y_max_pix = pix.y(y_max);
-    cr->move_to(x_min_pix, y_min_pix);
-    cr->line_to(x_min_pix, y_max_pix);
-    cr->line_to(x_max_pix, y_max_pix);
-    cr->line_to(x_max_pix, y_min_pix);
-    cr->close_path();
-}
-
-void AllPosDrawing::DrawRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                                  double x_min, double x_max, double y_min, double y_max) {
-    PathRectangle(cr, pix, x_min, x_max, y_min, y_max);
-    cr->stroke();
-}
-
-void AllPosDrawing::FillRectangle(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                                  double x_min, double x_max, double y_min, double y_max) {
-    PathRectangle(cr, pix, x_min, x_max, y_min, y_max);
-    cr->fill();
-}
-
-void AllPosDrawing::PathDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                            double x_cen, double y_cen, double radius_pix) {
-    cr->begin_new_path();
-    cr->arc(pix.x(x_cen), pix.y(y_cen),
-            radius_pix, 0.0, 2 * M_PI);
-    cr->close_path();
-}
-
-void AllPosDrawing::DrawDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                            double x_cen, double y_cen, double radius_pix) {
-    PathDot(cr, pix, x_cen, y_cen, radius_pix);
-    cr->stroke();
-}
-
-void AllPosDrawing::FillDot(const Cairo::RefPtr<Cairo::Context> &cr, const SimToPix &pix,
-                            double x_cen, double y_cen, double radius_pix) {
-    PathDot(cr, pix, x_cen, y_cen, radius_pix);
-    cr->fill();
 }
 
 } // namespace cirsim

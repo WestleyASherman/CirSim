@@ -19,6 +19,10 @@ std::string ColNone::ColName() const {
     return "ColNone";
 }
 
+std::string ColNone::ColDetails() const {
+    return "(No Details)";
+}
+
 void ColNone::Apply(const ColApplyEnv &env) {
     // Do nothing
 }

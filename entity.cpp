@@ -13,7 +13,7 @@ Entity::Entity(const EntityCfg &entity_cfg)
 Entity::~Entity()
 = default;
 
-std::string Entity::GetId() {
+std::string Entity::GetId() const {
     return entity_cfg_.id_;
 }
 
