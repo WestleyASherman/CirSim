@@ -17,9 +17,14 @@ public:
 
     [[nodiscard]] bool Contains(std::size_t time_point) const;
 
+    [[nodiscard]] bool IsAfterSpanStart(std::size_t time_point, std::size_t time_after) const;
+
+    [[nodiscard]] bool IsBeforeSpanEnd(std::size_t time_point, std::size_t time_before) const;
+
 protected:
     const std::size_t start_;
     const std::size_t end_;
+    const std::size_t length_;
 };
 
 }

@@ -61,6 +61,7 @@ protected:
     const Vec grid_min_;
     const Vec grid_max_;
     const Vec pos_to_index_;
+    const long grid_lock_iteration_;
     std::vector<CellAtom *> cell_atoms_;
     std::vector<GridAtom *> grid_atoms_;
     GridBin total_bin_;

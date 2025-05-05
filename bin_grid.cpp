@@ -21,6 +21,7 @@ BinGrid::BinGrid(const BinGridCfg &cfg,
           grid_min_(cfg.grid_min_),
           grid_max_(cfg.grid_max_),
           pos_to_index_(CalcPosToIndex(cfg)),
+          grid_lock_iteration_(cfg.grid_lock_iteration_),
           cell_atoms_(std::move(cell_atoms)),
           grid_atoms_(std::move(grid_atoms)),
           total_bin_(CreateTotalBin(cfg)),
@@ -77,10 +78,14 @@ void BinGrid::CountTimeStep() {
         LockCell &lock_cell = *(cell_atom->lock_cell_);
         const Mtx &piston_rot = lock_cell.piston_rot_;
         for (const GridAtom *grid_atom: grid_atoms_) {
-            Vec bin_grid_pos = piston_rot.Mul(grid_atom->pos_);
-            GridBin &grid_bin = DecideBin(bin_grid_pos);
-            grid_bin.IncrementCount();
-            total_bin_.IncrementCount();
+            bool is_lock_iteration = grid_atom->grid_cell_->parent_grid_->lock_timer_
+                    .IsGridLockIteration(grid_lock_iteration_);
+            if (is_lock_iteration) {
+                Vec bin_grid_pos = piston_rot.Mul(grid_atom->pos_);
+                GridBin &grid_bin = DecideBin(bin_grid_pos);
+                grid_bin.IncrementCount();
+                total_bin_.IncrementCount();
+            }
         }
     }
 }

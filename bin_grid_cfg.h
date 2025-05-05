@@ -17,7 +17,8 @@ public:
                         std::vector<std::string> cell_atom_ids,
                         std::vector<std::string> grid_atom_ids,
                         std::size_t n_cells_x, std::size_t n_cells_y,
-                        const Vec &grid_min, const Vec &grid_max);
+                        const Vec &grid_min, const Vec &grid_max,
+                        long grid_lock_iteration);
 
     ~BinGridCfg() override;
 
@@ -28,6 +29,7 @@ public:
     const std::size_t n_cells_y_;
     const Vec grid_min_;
     const Vec grid_max_;
+    const long grid_lock_iteration_;
 };
 
 } // namespace cirsim

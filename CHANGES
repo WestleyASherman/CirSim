@@ -1,5 +1,39 @@
 
 #####################
+#  2025 May 04 Sun  #
+#####################
+
+! clean up before upload to GitHub
+
+! Backup
+$ tar czvf arcv/cirsim250504A.tgz cirsim
+
+#####################
+#  2024 Apr 21 Sun  #
+#####################
+
+! continue improving histogram to synchronize with timer
+
+! Backup
+$ tar czvf arcv/cirsim240421A.tgz cirsim/
+
+#####################
+#  2024 Apr 14 Sun  #
+#####################
+
+! improving histogram to synchronize with timer
+
+! Backup
+$ tar czvf arcv/cirsim240414A.tgz cirsim/
+
+#####################
+#  2024 Apr 07 Sun  #
+#####################
+
+! Backup
+$ tar czvf arcv/cirsim240407A.tgz cirsim/
+
+#####################
 #  2024 Mar 31 Sun  #
 #####################
 
