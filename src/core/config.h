@@ -19,8 +19,6 @@ namespace cirsim {
 
 class Config {
 public:
-    static const mp_bitcnt_t NUMERIC_PRECISION;
-
     explicit Config(const std::string &cfg_file_name);
 
     virtual ~Config();

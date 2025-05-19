@@ -4,7 +4,6 @@
 #include <iostream>
 
 #include "usr_msg_error.h"
-#include "config.h"
 #include "configs.h"
 #include "application.h"
 #include "mpf_const.h"
@@ -21,7 +20,7 @@ int main(int argc, char *argv[]) {
                         ? cirsim::Configs::ParseConfigId(argv[2])
                         : cirsim::Configs::UNDEFINED_CONFIG_ID;
 
-        mpf_set_default_prec(cirsim::Config::NUMERIC_PRECISION);
+        mpf_set_default_prec(cirsim::MpfConst::NUMERIC_PRECISION);
         cirsim::MpfConst::init();
 
         Glib::RefPtr<cirsim::Application> application

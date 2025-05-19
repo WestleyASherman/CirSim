@@ -17,7 +17,7 @@
 #include <gtkmm/filechooserdialog.h>
 #include <gtkmm/filechooser.h>
 
-#include "simulation.h"
+#include "../core/simulation.h"
 #include "all_pos_drawing.h"
 #include "grid_count_plot.h"
 //#include "trace_plot.h"

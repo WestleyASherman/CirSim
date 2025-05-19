@@ -1,5 +1,21 @@
 
 #####################
+#  2025 May 18 Sun  #
+#####################
+
+! Updated CMakeLists.txt before commit
+
+$ tar czvf arcv/cirsim250518A.tgz cirsim
+
+#####################
+#  2025 May 10 Sat  #
+#####################
+
+! Organise files into src directory
+
+$ tar czvf arcv/cirsim2505010.tgz cirsim
+
+#####################
 #  2025 May 04 Sun  #
 #####################
 

@@ -7,7 +7,7 @@
 
 #include <string>
 #include <memory>
-#include "bin_grid.h"
+#include "../core/bin_grid.h"
 #include "plot.h"
 #include "sim_to_pix.h"
 

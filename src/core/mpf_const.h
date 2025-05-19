@@ -11,6 +11,8 @@ namespace cirsim {
 
 class MpfConst {
 public:
+    static const mp_bitcnt_t NUMERIC_PRECISION;
+
     static void init();
 
     static const mpf_class &neg_one();

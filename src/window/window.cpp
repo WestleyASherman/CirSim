@@ -9,8 +9,8 @@
 #include <giomm.h>
 #include <iostream>
 
-#include "usr_msg_error.h"
-#include "configs.h"
+#include "../core/usr_msg_error.h"
+#include "../core/configs.h"
 #include "application.h"
 #include "plot_factory.h"
 

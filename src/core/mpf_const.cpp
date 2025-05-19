@@ -5,6 +5,7 @@
 #include "mpf_const.h"
 
 namespace cirsim {
+const mp_bitcnt_t MpfConst::NUMERIC_PRECISION = 1024; // 128; // 1024
 
 void MpfConst::init() {
     neg_one_ = mpf_class("-1.0");

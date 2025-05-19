@@ -11,8 +11,6 @@
 
 namespace cirsim {
 
-const mp_bitcnt_t Config::NUMERIC_PRECISION = 1024; // 128; // 1024
-
 Config::Config(const std::string &filename)
         : description_(),
           random_seed_(2),
