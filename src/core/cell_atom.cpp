@@ -7,13 +7,13 @@
 
 namespace cirsim {
 
-CellAtom::CellAtom(const CellAtomCfg &cfg, LockCell *lock_cell)
-        : Atom(cfg),
-          cell_atom_cfg_(cfg),
-          mass_(cfg.mass_),
-          lock_cell_(lock_cell),
-          pos_(cfg.pos_),
-          vel_(cfg.vel_) {
+CellAtom::CellAtom(const CellAtomCfg& cfg, LockCell* lock_cell)
+    : Atom(cfg),
+      cell_atom_cfg_(cfg),
+      mass_(cfg.mass_),
+      lock_cell_(lock_cell),
+      pos_(cfg.pos_),
+      vel_(cfg.vel_) {
 }
 
 CellAtom::~CellAtom()
@@ -23,7 +23,7 @@ mpf_class CellAtom::CalcKinEnergy() const {
     return MpfConst::half() * mass_ * vel_ * vel_;
 }
 
-void CellAtom::MovePosByTime(const mpf_class &time_increment) {
+void CellAtom::MovePosByTime(const mpf_class& time_increment) {
     pos_ += time_increment * vel_;
 }
 

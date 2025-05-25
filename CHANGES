@@ -1,11 +1,29 @@
 
 #####################
+#  2025 May 24 Sat  #
+#####################
+
+! Backup after formatting
+tar czvf arcv/cirsim250524A.tgz cirsim
+
+#####################
+#  2025 May 23 Fri  #
+#####################
+
+! Backup before working on formating
+tar czvf arcv/cirsim250523A.tgz cirsim
+
+#####################
 #  2025 May 18 Sun  #
 #####################
 
-! Updated CMakeLists.txt before commit
+! Updated CMakeLists.txt
 
+! Backup: before commit
 $ tar czvf arcv/cirsim250518A.tgz cirsim
+
+! Backup: after commit
+$ tar czvf arcv/cirsim250518B.tgz cirsim
 
 #####################
 #  2025 May 10 Sat  #
@@ -13,6 +31,7 @@ $ tar czvf arcv/cirsim250518A.tgz cirsim
 
 ! Organise files into src directory
 
+! Backup
 $ tar czvf arcv/cirsim2505010.tgz cirsim
 
 #####################

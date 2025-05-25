@@ -11,7 +11,7 @@ namespace cirsim {
 
 class UsrMsgError : public std::runtime_error {
 public:
-    explicit UsrMsgError(const std::string &msg);
+    explicit UsrMsgError(const std::string& msg);
 
     ~UsrMsgError() override;
 

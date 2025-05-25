@@ -13,18 +13,18 @@
 
 namespace cirsim {
 
-Application::Application(const std::string &cfg_file_name, int config_id)
-        : Gtk::Application(), // ("ws.cirsim", Gio::APPLICATION_NON_UNIQUE)
-          simulation_(cfg_file_name, config_id),
-          window_(nullptr),
-          img_file_chooser_("Save Screenshots", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER),
-          screenshot_requests_(*this) {
+Application::Application(const std::string& cfg_file_name, int config_id)
+    : Gtk::Application(), // ("ws.cirsim", Gio::APPLICATION_NON_UNIQUE)
+      simulation_(cfg_file_name, config_id),
+      window_(nullptr),
+      img_file_chooser_("Save Screenshots", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER),
+      screenshot_requests_(*this) {
     Glib::set_application_name("MemSim");
 }
 
 Application::~Application() = default;
 
-Glib::RefPtr<Application> Application::create(const std::string &cfg_file_name, int config_id) {
+Glib::RefPtr<Application> Application::create(const std::string& cfg_file_name, int config_id) {
     return Glib::RefPtr<Application>(new Application(cfg_file_name, config_id));
 }
 
@@ -84,9 +84,9 @@ void Application::CreateWindow() {
 
 // https://developer-old.gnome.org/gtkmm-tutorial/stable/sec-filechooser.html.en#recentfiles-example
 // http://transit.iut2.upmf-grenoble.fr/doc/gtkmm-3.0/tutorial/html/sec-dialogs-filechooserdialog.html
-void Application::ConfigureFileChoosers(Window &window) {
-    std::vector<Gtk::FileChooserDialog *> file_choosers{&img_file_chooser_};
-    for (Gtk::FileChooserDialog *file_chooser: file_choosers) {
+void Application::ConfigureFileChoosers(Window& window) {
+    std::vector<Gtk::FileChooserDialog*> file_choosers{&img_file_chooser_};
+    for (Gtk::FileChooserDialog* file_chooser : file_choosers) {
         file_chooser->set_parent_window(window_->get_window());
         file_chooser->set_transient_for(*window_);
         file_chooser->set_modal(true);
@@ -94,14 +94,14 @@ void Application::ConfigureFileChoosers(Window &window) {
     }
 
     img_file_chooser_.signal_response()
-            .connect(sigc::mem_fun(*this, &Application::OnImgSaveDirChosen));
+                     .connect(sigc::mem_fun(*this, &Application::OnImgSaveDirChosen));
     img_file_chooser_.add_button("Save Screenshots", Gtk::RESPONSE_OK);
     img_file_chooser_.set_current_folder("../cirres");
     //file_chooser_.set_parent_window(*window_);
 }
 
 // https://stackoverflow.com/questions/52265773/gtkmm-take-a-screen-shot-of-an-drawingarea
-void Application::ScreenshotsSave(const std::string &dirname) {
+void Application::ScreenshotsSave(const std::string& dirname) {
     screenshot_requests_.QueueRequests(dirname);
     int current_page = screenshot_requests_.CurrentPageNumber();
     if (current_page != ScreenshotRequests::PAGE_UNDEFINED) {
@@ -119,7 +119,7 @@ Glib::RefPtr<Gio::Menu> Application::CreateMenubar() {
 
     try {
         builder->add_from_string(CreateMenuBarXml());
-    } catch (const Glib::Error &e) {
+    } catch (const Glib::Error& e) {
         throw UsrMsgError("Building menus failed: " + e.what());
     }
 
@@ -134,36 +134,36 @@ Glib::RefPtr<Gio::Menu> Application::CreateMenubar() {
 
 Glib::ustring Application::CreateMenuBarXml() {
     return "<interface>"
-           "  <menu id='menubar'>"
-           "    <submenu>"
-           "      <attribute name='label' translatable='yes'>_File</attribute>"
-           "      <section>"
-           "        <item>"
-           "          <attribute name='label' translatable='yes'>Save _Tabs</attribute>"
-           "          <attribute name='action'>app.img_save</attribute>"
-           //"          <attribute name='accel'>&lt;Primary&gt;t</attribute>"
-           "        </item>"
-           "      </section>"
-           "      <section>"
-           "        <item>"
-           "          <attribute name='label' translatable='yes'>_Save Sim</attribute>"
-           "          <attribute name='action'>app.sim_save</attribute>"
-           "        </item>"
-           "        <item>"
-           "          <attribute name='label' translatable='yes'>_Load Sim</attribute>"
-           "          <attribute name='action'>app.sim_load</attribute>"
-           "        </item>"
-           "      </section>"
-           "      <section>"
-           "        <item>"
-           "          <attribute name='label' translatable='yes'>_Quit</attribute>"
-           "          <attribute name='action'>app.quit</attribute>"
-           "          <attribute name='accel'>&lt;Primary&gt;q</attribute>"
-           "        </item>"
-           "      </section>"
-           "    </submenu>"
-           "  </menu>"
-           "</interface>";
+        "  <menu id='menubar'>"
+        "    <submenu>"
+        "      <attribute name='label' translatable='yes'>_File</attribute>"
+        "      <section>"
+        "        <item>"
+        "          <attribute name='label' translatable='yes'>Save _Tabs</attribute>"
+        "          <attribute name='action'>app.img_save</attribute>"
+        //"          <attribute name='accel'>&lt;Primary&gt;t</attribute>"
+        "        </item>"
+        "      </section>"
+        "      <section>"
+        "        <item>"
+        "          <attribute name='label' translatable='yes'>_Save Sim</attribute>"
+        "          <attribute name='action'>app.sim_save</attribute>"
+        "        </item>"
+        "        <item>"
+        "          <attribute name='label' translatable='yes'>_Load Sim</attribute>"
+        "          <attribute name='action'>app.sim_load</attribute>"
+        "        </item>"
+        "      </section>"
+        "      <section>"
+        "        <item>"
+        "          <attribute name='label' translatable='yes'>_Quit</attribute>"
+        "          <attribute name='action'>app.quit</attribute>"
+        "          <attribute name='accel'>&lt;Primary&gt;q</attribute>"
+        "        </item>"
+        "      </section>"
+        "    </submenu>"
+        "  </menu>"
+        "</interface>";
 }
 
 } // namespace cirsim

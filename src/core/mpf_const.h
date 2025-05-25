@@ -15,15 +15,15 @@ public:
 
     static void init();
 
-    static const mpf_class &neg_one();
+    static const mpf_class& neg_one();
 
-    static const mpf_class &zero();
+    static const mpf_class& zero();
 
-    static const mpf_class &half();
+    static const mpf_class& half();
 
-    static const mpf_class &one();
+    static const mpf_class& one();
 
-    static const mpf_class &two();
+    static const mpf_class& two();
 
 private:
     static mpf_class neg_one_;

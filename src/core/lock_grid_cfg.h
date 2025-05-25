@@ -14,7 +14,7 @@ class LockGridCfg : public EntityCfg {
 public:
     explicit LockGridCfg(std::string id, std::string lock_timer_id,
                          std::size_t n_cells_x, std::size_t n_cells_y,
-                         const Vec &grid_min, const Vec &grid_max,
+                         const Vec& grid_min, const Vec& grid_max,
                          std::string radius);
 
     ~LockGridCfg() override;

@@ -6,9 +6,9 @@
 
 namespace cirsim {
 
-MovFinder::MovFinder(Simulation &sim)
-        : sim_(sim),
-          pos_tol_("1e-20") {
+MovFinder::MovFinder(Simulation& sim)
+    : sim_(sim),
+      pos_tol_("1e-20") {
 }
 
 MovFinder::~MovFinder()

@@ -12,7 +12,7 @@ namespace cirsim {
 class GridBin {
 public:
     explicit GridBin(std::size_t bin_index_x, std::size_t bin_index_y,
-                     const Vec &pos_min, const Vec &pos_max);
+                     const Vec& pos_min, const Vec& pos_max);
 
     virtual ~GridBin();
 

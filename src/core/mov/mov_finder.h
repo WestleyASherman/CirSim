@@ -15,15 +15,15 @@ class Simulation;
 
 class MovFinder {
 public:
-    explicit MovFinder(Simulation &sim);
+    explicit MovFinder(Simulation& sim);
 
     virtual ~MovFinder();
 
     [[nodiscard]] virtual std::string FinderName() const = 0;
 
-    virtual void NextCollision(std::unique_ptr<ColNext> &col) = 0;
+    virtual void NextCollision(std::unique_ptr<ColNext>& col) = 0;
 
-    Simulation &sim_;
+    Simulation& sim_;
 
     const mpf_class pos_tol_;
 };

@@ -12,7 +12,7 @@ namespace cirsim {
 
 class ColGridAtomX : public ColNext {
 public:
-    explicit ColGridAtomX(mpf_class next_collision_time, GridAtom &grid_atom);
+    explicit ColGridAtomX(mpf_class next_collision_time, GridAtom& grid_atom);
 
     ~ColGridAtomX() override;
 
@@ -20,10 +20,10 @@ public:
 
     [[nodiscard]] std::string ColDetails() const override;
 
-    void Apply(const ColApplyEnv &env) override;
+    void Apply(const ColApplyEnv& env) override;
 
 protected:
-    GridAtom &grid_atom_;
+    GridAtom& grid_atom_;
 };
 
 } // namespace cirsim

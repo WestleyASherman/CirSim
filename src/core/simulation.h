@@ -28,7 +28,7 @@ namespace cirsim {
 
 class Simulation {
 public:
-    explicit Simulation(const std::string &cfg_file_name, int config_id);
+    explicit Simulation(const std::string& cfg_file_name, int config_id);
 
     virtual ~Simulation();
 
@@ -74,7 +74,7 @@ public:
     // atoms
     std::vector<CellAtom> cell_atoms_;
     std::vector<GridAtom> grid_atoms_;
-    std::vector<Atom *> all_atoms_;
+    std::vector<Atom*> all_atoms_;
     // counting bins
     std::vector<BinGrid> bin_grids_;
     // composition
@@ -88,8 +88,8 @@ protected:
     void CreateCellDims();
 
     void CreateLockCells(EntitiesById<LockTimer> lock_timers_by_id,
-                         EntitiesById<CellDim> &cell_dims_by_id,
-                         EntitiesById<GridAtom> &grid_atoms_by_id);
+                         EntitiesById<CellDim>& cell_dims_by_id,
+                         EntitiesById<GridAtom>& grid_atoms_by_id);
 
     void CreateLockGrids(EntitiesById<LockTimer> lock_timers_by_id);
 
@@ -99,8 +99,8 @@ protected:
 
     void CreateAllAtoms();
 
-    void CreateBinGrids(EntitiesById<CellAtom> &cell_atoms_by_id,
-                        EntitiesById<GridAtom> &grid_atoms_by_id);
+    void CreateBinGrids(EntitiesById<CellAtom>& cell_atoms_by_id,
+                        EntitiesById<GridAtom>& grid_atoms_by_id);
 
     // simulation params
     mpf_class time_step_;

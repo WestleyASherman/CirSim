@@ -5,8 +5,6 @@
 #ifndef CIRSIM_RGB_COLOR_H
 #define CIRSIM_RGB_COLOR_H
 
-#include <vector>
-
 namespace cirsim {
 
 class RgbColor {

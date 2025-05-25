@@ -11,29 +11,28 @@
 #include <iostream>
 #include <fstream>
 #include <utility>
-#include <thread>
 
 #include "window.h"
 
 namespace cirsim {
 
 ScreenshotRequest::ScreenshotRequest(int page_number, std::string base_path, bool is_text)
-        : page_number_(page_number),
-          base_path_(std::move(base_path)),
-          is_text_(is_text) {
+    : page_number_(page_number),
+      base_path_(std::move(base_path)),
+      is_text_(is_text) {
 }
 
 ScreenshotRequest::~ScreenshotRequest()
 = default;
 
-void ScreenshotRequest::DoSave(Window &window, const Simulation &simulation) {
+void ScreenshotRequest::DoSave(Window& window, const Simulation& simulation) {
     SavePng(window);
     if (is_text_) {
         SaveTxt(simulation);
     }
 }
 
-void ScreenshotRequest::SavePng(Window &window) {
+void ScreenshotRequest::SavePng(Window& window) {
     //std::this_thread::sleep_for(std::chrono::milliseconds(100));
     std::string png_file = base_path_ + ".png";
     //std::string jpg_file = base_path_ + ".jpg";
@@ -56,7 +55,7 @@ void ScreenshotRequest::SavePng(Window &window) {
     //std::cout << "Saved: " << jpg_file << std::endl;
 }
 
-void ScreenshotRequest::SaveTxt(const Simulation &simulation) const {
+void ScreenshotRequest::SaveTxt(const Simulation& simulation) const {
     std::string txt_file = base_path_ + ".txt";
     std::ofstream out(txt_file);
     out << simulation.Text();

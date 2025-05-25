@@ -13,11 +13,11 @@ namespace cirsim {
 
 class AllPosDrawing : public PosDrawing {
 public:
-    explicit AllPosDrawing(Window &window);
+    explicit AllPosDrawing(Window& window);
 
     ~AllPosDrawing() override;
 
-    bool on_mouse_motion(GdkEventMotion *motion_event);
+    bool on_mouse_motion(const GdkEventMotion* motion_event);
 
 protected:
     static const double GAS_ATOM_RADIUS;
@@ -25,37 +25,37 @@ protected:
     static const double CLIP_Y_MIN;
     static const double CLIP_Y_MAX;
 
-    bool on_draw(const Cairo::RefPtr<Cairo::Context> &cr) override;
+    bool on_draw(const Cairo::RefPtr<Cairo::Context>& cr) override;
 
-    void UpdateMouseOverRegions(const SimToPix &pix, const Simulation &simulation);
+    void UpdateMouseOverRegions(const SimToPix& pix, const Simulation& simulation);
 
-    static void DrawLockCells(const Cairo::RefPtr<Cairo::Context> &cr,
-                              const SimToPix &pix, const Simulation &simulation);
+    static void DrawLockCells(const Cairo::RefPtr<Cairo::Context>& cr,
+                              const SimToPix& pix, const Simulation& simulation);
 
-    static void DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
-                             const SimToPix &pix, const LockCell &lock_cell);
+    static void DrawLockCell(const Cairo::RefPtr<Cairo::Context>& cr,
+                             const SimToPix& pix, const LockCell& lock_cell);
 
-    static void DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
-                              const SimToPix &pix, const Simulation &simulation);
+    static void DrawLockGrids(const Cairo::RefPtr<Cairo::Context>& cr,
+                              const SimToPix& pix, const Simulation& simulation);
 
-    static void DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
-                             const SimToPix &pix, const LockGrid &lock_grid);
+    static void DrawLockGrid(const Cairo::RefPtr<Cairo::Context>& cr,
+                             const SimToPix& pix, const LockGrid& lock_grid);
 
-    static void DrawCellAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
-                              const SimToPix &pix, const Simulation &simulation);
+    static void DrawCellAtoms(const Cairo::RefPtr<Cairo::Context>& cr,
+                              const SimToPix& pix, const Simulation& simulation);
 
-    static void DrawCellAtom(const Cairo::RefPtr<Cairo::Context> &cr,
-                             const SimToPix &pix, const CellAtom &cell_atom,
-                             const LockCell &lock_cell);
+    static void DrawCellAtom(const Cairo::RefPtr<Cairo::Context>& cr,
+                             const SimToPix& pix, const CellAtom& cell_atom,
+                             const LockCell& lock_cell);
 
-    static void DrawGridAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
-                              const SimToPix &pix, const Simulation &simulation);
+    static void DrawGridAtoms(const Cairo::RefPtr<Cairo::Context>& cr,
+                              const SimToPix& pix, const Simulation& simulation);
 
-    static void DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
-                             const SimToPix &pix, const GridAtom &grid_atom);
+    static void DrawGridAtom(const Cairo::RefPtr<Cairo::Context>& cr,
+                             const SimToPix& pix, const GridAtom& grid_atom);
 
     std::vector<MouseRegion> mouse_regions_;
-    MouseRegion *mouse_region_;
+    MouseRegion* mouse_region_;
 };
 
 } // namespace cirsim

@@ -19,14 +19,14 @@ public:
 
     virtual ~ScreenshotRequest();
 
-    void DoSave(Window &window, const Simulation &simulation);
+    void DoSave(Window& window, const Simulation& simulation);
 
     const int page_number_;
 
 protected:
-    void SavePng(Window &window);
+    void SavePng(Window& window);
 
-    void SaveTxt(const Simulation &simulation) const;
+    void SaveTxt(const Simulation& simulation) const;
 
     const std::string base_path_;
     const bool is_text_;

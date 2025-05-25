@@ -16,7 +16,7 @@ class MpfUtil {
 public:
     static std::string longDblToStr(long double value);
 
-    static std::vector<mpf_class> CreateVector(const std::vector<std::string> &values);
+    static std::vector<mpf_class> CreateVector(const std::vector<std::string>& values);
 };
 
 } // namespace cirsim

@@ -9,36 +9,35 @@
 #include <giomm.h>
 #include <iostream>
 
-#include "../core/usr_msg_error.h"
-#include "../core/configs.h"
+#include "configs.h"
 #include "application.h"
 #include "plot_factory.h"
 
 namespace cirsim {
 
-Window::Window(Application &application)
-        : Gtk::ApplicationWindow(),
-          application_(application),
-          all_box_(Gtk::ORIENTATION_VERTICAL),
-          main_notebook_(),
-          scrolled_window_(),
-          text_view_(),
-          control_box_(Gtk::ORIENTATION_HORIZONTAL),
-          step_button_("Step"),
-          steps_combobox_(),
-          start_button_("Start"),
-          stop_button_("Stop"),
-          quit_button_("Quit"),
-        //save_button_("Save"),
-        //load_button_("Load"),
-          iteration_label_("I 0"),
-          energy_label_("E -"),
-          idle_connections_(),
-          all_pos_drawing_(*this),
-        //trace_plots_(),
-        //hist_plots_(),
-          iterations_per_display_(/*100*/500000/*1000000*/),
-          remaining_steps_(0) {
+Window::Window(Application& application)
+    : Gtk::ApplicationWindow(),
+      application_(application),
+      all_box_(Gtk::ORIENTATION_VERTICAL),
+      main_notebook_(),
+      scrolled_window_(),
+      text_view_(),
+      control_box_(Gtk::ORIENTATION_HORIZONTAL),
+      step_button_("Step"),
+      steps_combobox_(),
+      start_button_("Start"),
+      stop_button_("Stop"),
+      quit_button_("Quit"),
+      //save_button_("Save"),
+      //load_button_("Load"),
+      iteration_label_("I 0"),
+      energy_label_("E -"),
+      idle_connections_(),
+      all_pos_drawing_(*this),
+      //trace_plots_(),
+      //hist_plots_(),
+      iterations_per_display_(/*100*/500000/*1000000*/),
+      remaining_steps_(0) {
     set_default_size(800, 850);
 
     step_button_.signal_clicked().connect(sigc::mem_fun(*this, &Window::OnStepClicked));
@@ -61,14 +60,14 @@ Window::Window(Application &application)
     scrolled_window_.set_policy(Gtk::POLICY_AUTOMATIC, Gtk::POLICY_AUTOMATIC);
 
     PlotFactory plot_factory(*this, application.simulation_);
-    for (const std::shared_ptr<GridCountPlot> &plot: plot_factory.CreateGridCountPlots()) {
+    for (const std::shared_ptr<GridCountPlot>& plot : plot_factory.CreateGridCountPlots()) {
         grid_count_plots_.emplace_back(plot);
     }
 
     main_notebook_.set_scrollable(true);
     main_notebook_.append_page(all_pos_drawing_, "Positions");
     main_notebook_.append_page(scrolled_window_, "Text");
-    for (const std::shared_ptr<GridCountPlot> &plot: grid_count_plots_) {
+    for (const std::shared_ptr<GridCountPlot>& plot : grid_count_plots_) {
         main_notebook_.append_page(*plot, plot->GetName());
     }
 
@@ -103,11 +102,11 @@ void Window::DrawSimulation() {
     UpdateTextView();
 }
 
-int Window::NotebookPageCount() {
+int Window::NotebookPageCount() const {
     return main_notebook_.get_n_pages();
 }
 
-int Window::NotebookGetCurrentPage() {
+int Window::NotebookGetCurrentPage() const {
     return main_notebook_.get_current_page();
 }
 
@@ -122,7 +121,7 @@ Glib::ustring Window::NotebookPageLabel(int page_number) {
     return main_notebook_.get_tab_label_text(*(main_notebook_.get_nth_page(page_number)));
 }
 
-void Window::add(Widget &widget) {
+void Window::add(Widget& widget) {
     Gtk::Window::add(widget);
 }
 

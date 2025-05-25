@@ -6,7 +6,6 @@
 #define CIRSIM_ENTITY_H
 
 #include <string>
-#include <memory>
 
 #include "entity_cfg.h"
 
@@ -14,14 +13,14 @@ namespace cirsim {
 
 class Entity {
 public:
-    explicit Entity(const EntityCfg &entity_cfg);
+    explicit Entity(const EntityCfg& entity_cfg);
 
     virtual ~Entity();
 
     [[nodiscard]] std::string GetId() const;
 
 protected:
-    const EntityCfg &entity_cfg_;
+    const EntityCfg& entity_cfg_;
 };
 
 } // namespace cirsim

@@ -11,14 +11,14 @@ namespace cirsim {
 
 class Plot : public PosDrawing {
 public:
-    explicit Plot(Window &window);
+    explicit Plot(Window& window);
 
     ~Plot() override;
 
     virtual std::string GetName() const = 0;
 
-    static std::string CreateName(const std::string &base_name,
-                                  const std::string &name_suffix);
+    static std::string CreateName(const std::string& base_name,
+                                  const std::string& name_suffix);
 
 };
 

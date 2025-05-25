@@ -9,15 +9,15 @@
 namespace cirsim {
 
 ColVelPair::ColVelPair(mpf_class v1, mpf_class v2)
-        : v1_(std::move(v1)),
-          v2_(std::move(v2)) {
+    : v1_(std::move(v1)),
+      v2_(std::move(v2)) {
 }
 
 ColVelPair::~ColVelPair()
 = default;
 
-ColVelPair ColVelPair::Collide(const mpf_class &m1, const mpf_class &m2,
-                               const mpf_class &v1, const mpf_class &v2) {
+ColVelPair ColVelPair::Collide(const mpf_class& m1, const mpf_class& m2,
+                               const mpf_class& v1, const mpf_class& v2) {
     // ~/p02/python/learn/gui181208D/magnet comb.py
     //
     // v1f = ((m1 - m2) / mt) * v1i + ((2 * m2) / mt) * v2i
@@ -32,8 +32,8 @@ ColVelPair ColVelPair::Collide(const mpf_class &m1, const mpf_class &m2,
     //
     mpf_class mt = m1 + m2;
     return {
-            ((m1 - m2) / mt) * v1 + ((m2 + m2) / mt) * v2,
-            ((m1 + m1) / mt) * v1 + ((m2 - m1) / mt) * v2
+        ((m1 - m2) / mt) * v1 + ((m2 + m2) / mt) * v2,
+        ((m1 + m1) / mt) * v1 + ((m2 - m1) / mt) * v2
     };
 }
 

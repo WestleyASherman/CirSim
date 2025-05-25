@@ -5,8 +5,6 @@
 #ifndef CIRSIM_SIM_TO_PIX_H
 #define CIRSIM_SIM_TO_PIX_H
 
-#include <gtkmm/drawingarea.h>
-
 namespace cirsim {
 
 class SimToPix {
@@ -25,9 +23,9 @@ public:
 
     virtual ~SimToPix();
 
-    [[nodiscard]] double x(const long double &sim_x) const;
+    [[nodiscard]] double x(const long double& sim_x) const;
 
-    [[nodiscard]] double y(const long double &sim_y) const;
+    [[nodiscard]] double y(const long double& sim_y) const;
 
 protected:
     double origin_x_;

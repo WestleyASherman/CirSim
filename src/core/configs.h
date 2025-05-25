@@ -18,11 +18,11 @@ public:
 
     virtual ~Configs();
 
-    static int ParseConfigId(const std::string &text);
+    static int ParseConfigId(const std::string& text);
 
-    static std::unique_ptr<Config> Create(const std::string &cfg_file_name, int config_id);
+    static std::unique_ptr<Config> Create(const std::string& cfg_file_name, int config_id);
 
-    static std::string CreateId(const std::string &base_id, std::size_t index);
+    static std::string CreateId(const std::string& base_id, std::size_t index);
 };
 
 } // namespace cirsim

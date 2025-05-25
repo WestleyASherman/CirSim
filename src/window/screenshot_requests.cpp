@@ -15,25 +15,26 @@ namespace cirsim {
 
 const int ScreenshotRequests::PAGE_UNDEFINED = -1;
 
-ScreenshotRequests::ScreenshotRequests(Application &application)
-        : application_(application),
-          restore_page_(PAGE_UNDEFINED),
-          screenshot_requests_{} {
+ScreenshotRequests::ScreenshotRequests(Application& application)
+    : application_(application),
+      restore_page_(PAGE_UNDEFINED),
+      screenshot_requests_{} {
 }
 
 ScreenshotRequests::~ScreenshotRequests()
 = default;
 
 int ScreenshotRequests::CurrentPageNumber() const {
-    return screenshot_requests_.empty() ? PAGE_UNDEFINED
-                                        : screenshot_requests_.front().page_number_;
+    return screenshot_requests_.empty()
+        ? PAGE_UNDEFINED
+        : screenshot_requests_.front().page_number_;
 }
 
-void ScreenshotRequests::QueueRequests(const std::string &dirname) {
+void ScreenshotRequests::QueueRequests(const std::string& dirname) {
     if (application_.window_ == nullptr) {
         throw std::logic_error("application_.window_ == nullptr");
     }
-    Window &window = *application_.window_;
+    Window& window = *application_.window_;
 
     restore_page_ = window.NotebookGetCurrentPage();
     if (restore_page_ == -1) {
@@ -54,7 +55,7 @@ bool ScreenshotRequests::OnIdle() {
     if (application_.window_ == nullptr) {
         throw std::logic_error("OnIdle(): application_.window_ == nullptr");
     }
-    Window &window = *application_.window_;
+    Window& window = *application_.window_;
 
     if (screenshot_requests_.empty()) {
         throw std::logic_error("OnIdle(): screenshot_requests_.empty()");
@@ -75,8 +76,8 @@ bool ScreenshotRequests::OnIdle() {
     return invoke_again;
 }
 
-std::string ScreenshotRequests::ScreenshotBasePath(const std::string &dirname, int page_number,
-                                                   const Glib::ustring &page_label) const {
+std::string ScreenshotRequests::ScreenshotBasePath(const std::string& dirname, int page_number,
+                                                   const Glib::ustring& page_label) const {
     std::ostringstream base_path;
     base_path << dirname << "/";
     base_path << std::setfill('0') << std::setw(2) << (page_number + 1);

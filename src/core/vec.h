@@ -13,13 +13,13 @@ class Vec {
 public:
     explicit Vec(mpf_class x, mpf_class y);
 
-    explicit Vec(const std::string &x, const std::string &y);
+    explicit Vec(const std::string& x, const std::string& y);
 
     virtual ~Vec();
 
-    [[nodiscard]] const mpf_class &x() const;
+    [[nodiscard]] const mpf_class& x() const;
 
-    [[nodiscard]] const mpf_class &y() const;
+    [[nodiscard]] const mpf_class& y() const;
 
     [[nodiscard]] mpf_class lenSq() const;
 
@@ -27,13 +27,13 @@ public:
 
     [[nodiscard]] Vec DeriveNegY() const;
 
-    static Vec Scale(const mpf_class &scale_factor, const Vec &vec);
+    static Vec Scale(const mpf_class& scale_factor, const Vec& vec);
 
-    static Vec Add(const Vec &v1, const Vec &v2);
+    static Vec Add(const Vec& v1, const Vec& v2);
 
-    static Vec Midpoint(const Vec &v1, const Vec &v2);
+    static Vec Midpoint(const Vec& v1, const Vec& v2);
 
-    static mpf_class Dot(const Vec &v1, const Vec &v2);
+    static mpf_class Dot(const Vec& v1, const Vec& v2);
 
 protected:
     mpf_class x_;

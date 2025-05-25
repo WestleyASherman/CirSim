@@ -11,21 +11,21 @@
 
 namespace cirsim {
 
-Config::Config(const std::string &filename)
-        : description_(),
-          random_seed_(2),
-          total_iterations_(1024),
-          iterations_per_output_row_(64),
-          time_step_("1.0"),
-          gas_atoms_mass_("1e-4"),
-          gas_vel_scale_("1e-2"),
-          lock_timers_(),
-          cell_dims_(),
-          lock_cells_(),
-          lock_grids_(),
-          cell_atoms_(),
-          grid_atoms_(),
-          bin_grids_() {
+Config::Config(const std::string& filename)
+    : description_(),
+      random_seed_(2),
+      total_iterations_(1024),
+      iterations_per_output_row_(64),
+      time_step_("1.0"),
+      gas_atoms_mass_("1e-4"),
+      gas_vel_scale_("1e-2"),
+      lock_timers_(),
+      cell_dims_(),
+      lock_cells_(),
+      lock_grids_(),
+      cell_atoms_(),
+      grid_atoms_(),
+      bin_grids_() {
 
     ReadConfigFile(filename);
 }
@@ -33,7 +33,7 @@ Config::Config(const std::string &filename)
 Config::~Config()
 = default;
 
-void Config::ReadConfigFile(const std::string &filename) {
+void Config::ReadConfigFile(const std::string& filename) {
     std::ifstream infile(filename);
     if (!infile.good()) {
         throw UsrMsgError("Unable to open config file (" + filename + ")");
@@ -59,20 +59,18 @@ void Config::ReadConfigFile(const std::string &filename) {
     }
 }
 
-std::size_t Config::ParseSizeInt(const std::string &value, const std::string &description) {
+std::size_t Config::ParseSizeInt(const std::string& value, const std::string& description) {
     try {
         return std::stoul(value, nullptr, 0);
-    }
-    catch (std::invalid_argument &e) {
+    } catch (std::invalid_argument& e) {
         throw UsrMsgError("Unable to parse '" + description + "' (" + value + ")");
     }
 }
 
-mpf_class Config::ParseMpfClass(const std::string &value, const std::string &description) {
+mpf_class Config::ParseMpfClass(const std::string& value, const std::string& description) {
     try {
         return mpf_class(value);
-    }
-    catch (std::invalid_argument &e) {
+    } catch (std::invalid_argument& e) {
         throw UsrMsgError("Unable to parse '" + description + "' (" + value + ")");
     }
 }

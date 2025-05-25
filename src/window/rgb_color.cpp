@@ -29,9 +29,9 @@ const RgbColor RgbColor::BLUE(0.0, 0.0, 1.0);
 const RgbColor RgbColor::LIGHT_BLUE(0.4, 0.4, 1.0);
 
 RgbColor::RgbColor(double red, double green, double blue)
-        : red_(red),
-          green_(green),
-          blue_(blue) {
+    : red_(red),
+      green_(green),
+      blue_(blue) {
 }
 
 RgbColor::~RgbColor()
@@ -47,7 +47,7 @@ RgbColor RgbColor::FromHsv(double hue, double sat, double val) {
     }
 
     hue *= 6.0;
-    int hue_index = (int) std::floor(hue);
+    int hue_index = static_cast<int>(std::floor(hue));
     double hue_frac = hue - hue_index;
 
     double p = val * (1.0 - sat);

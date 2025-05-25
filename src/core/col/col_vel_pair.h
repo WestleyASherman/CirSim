@@ -15,8 +15,8 @@ public:
 
     virtual ~ColVelPair();
 
-    static ColVelPair Collide(const mpf_class &m1, const mpf_class &m2,
-                              const mpf_class &v1, const mpf_class &v2);
+    static ColVelPair Collide(const mpf_class& m1, const mpf_class& m2,
+                              const mpf_class& v1, const mpf_class& v2);
 
     const mpf_class v1_;
     const mpf_class v2_;

@@ -14,8 +14,8 @@ namespace cirsim {
 
 class ColGasBeyondMax : public ColNext {
 public:
-    explicit ColGasBeyondMax(mpf_class next_collision_time, const LockCell &lock_cell,
-                             CellAtom &cell_atom, LockCell *lock_cell_beyond);
+    explicit ColGasBeyondMax(mpf_class next_collision_time, const LockCell& lock_cell,
+                             CellAtom& cell_atom, LockCell* lock_cell_beyond);
 
     ~ColGasBeyondMax() override;
 
@@ -23,12 +23,12 @@ public:
 
     [[nodiscard]] std::string ColDetails() const override;
 
-    void Apply(const ColApplyEnv &env) override;
+    void Apply(const ColApplyEnv& env) override;
 
 protected:
-    const LockCell &lock_cell_;
-    CellAtom &cell_atom_;
-    LockCell *lock_cell_beyond_;
+    const LockCell& lock_cell_;
+    CellAtom& cell_atom_;
+    LockCell* lock_cell_beyond_;
 };
 
 } // namespace cirsim

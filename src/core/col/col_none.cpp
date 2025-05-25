@@ -9,7 +9,7 @@
 namespace cirsim {
 
 ColNone::ColNone(mpf_class next_collision_time)
-        : ColNext(std::move(next_collision_time)) {
+    : ColNext(std::move(next_collision_time)) {
 }
 
 ColNone::~ColNone()
@@ -23,7 +23,7 @@ std::string ColNone::ColDetails() const {
     return "(No Details)";
 }
 
-void ColNone::Apply(const ColApplyEnv &env) {
+void ColNone::Apply(const ColApplyEnv& env) {
     // Do nothing
 }
 

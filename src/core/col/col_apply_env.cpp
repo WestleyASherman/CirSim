@@ -6,8 +6,8 @@
 
 namespace cirsim {
 
-ColApplyEnv::ColApplyEnv(const SimCounter &sim_counter)
-        : sim_counter_(sim_counter) {
+ColApplyEnv::ColApplyEnv(const SimCounter& sim_counter)
+    : sim_counter_(sim_counter) {
 }
 
 ColApplyEnv::~ColApplyEnv()

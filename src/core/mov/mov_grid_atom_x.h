@@ -12,13 +12,13 @@ namespace cirsim {
 
 class MovGridAtomX : public MovFinder {
 public:
-    explicit MovGridAtomX(Simulation &sim);
+    explicit MovGridAtomX(Simulation& sim);
 
     ~MovGridAtomX() override;
 
     [[nodiscard]] std::string FinderName() const override;
 
-    void NextCollision(std::unique_ptr<ColNext> &col) override;
+    void NextCollision(std::unique_ptr<ColNext>& col) override;
 };
 
 } // namespace cirsim

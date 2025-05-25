@@ -8,14 +8,12 @@
 #include <gtkmm/applicationwindow.h>
 #include <stack>
 #include <gtkmm/box.h>
-#include <gtkmm/grid.h>
 #include <gtkmm/button.h>
 #include <gtkmm/comboboxtext.h>
 #include <gtkmm/notebook.h>
 #include <gtkmm/textview.h>
 #include <gtkmm/scrolledwindow.h>
 #include <gtkmm/filechooserdialog.h>
-#include <gtkmm/filechooser.h>
 
 #include "../core/simulation.h"
 #include "all_pos_drawing.h"
@@ -30,25 +28,24 @@ class Application;
 
 class Window : public Gtk::ApplicationWindow {
 public:
-    explicit Window(Application &application);
+    explicit Window(Application& application);
 
     ~Window() override;
 
     void DrawSimulation();
 
-    int NotebookPageCount();
+    int NotebookPageCount() const;
 
-    int NotebookGetCurrentPage();
+    int NotebookGetCurrentPage() const;
 
     void NotebookSetPage(int page_number);
 
     Glib::ustring NotebookPageLabel(int page_number);
 
-    Application &application_;
+    Application& application_;
 
 protected:
-
-    void add(Widget &widget) final;
+    void add(Widget& widget) final;
 
     void OnSimulationChanged();
 

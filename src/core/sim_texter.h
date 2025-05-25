@@ -13,14 +13,14 @@ class Simulation;
 
 class SimTexter {
 public:
-    explicit SimTexter(Simulation &sim);
+    explicit SimTexter(Simulation& sim);
 
     virtual ~SimTexter();
 
     [[nodiscard]] std::string Text() const;
 
 protected:
-    Simulation &sim_;
+    Simulation& sim_;
 };
 
 } // namespace cirsim

@@ -19,7 +19,7 @@ namespace cirsim {
 
 class Config {
 public:
-    explicit Config(const std::string &cfg_file_name);
+    explicit Config(const std::string& cfg_file_name);
 
     virtual ~Config();
 
@@ -39,11 +39,11 @@ public:
     std::vector<BinGridCfg> bin_grids_;
 
 protected:
-    void ReadConfigFile(const std::string &cfg_file_name);
+    void ReadConfigFile(const std::string& cfg_file_name);
 
-    static std::size_t ParseSizeInt(const std::string &str, const std::string &desc);
+    static std::size_t ParseSizeInt(const std::string& str, const std::string& desc);
 
-    static mpf_class ParseMpfClass(const std::string &str, const std::string &desc);
+    static mpf_class ParseMpfClass(const std::string& str, const std::string& desc);
 };
 
 } // namespace cirsim

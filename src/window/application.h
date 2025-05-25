@@ -19,11 +19,11 @@ class Window;
 
 class Application : public Gtk::Application {
 public:
-    explicit Application(const std::string &cfg_file_name, int config_id);
+    explicit Application(const std::string& cfg_file_name, int config_id);
 
     ~Application() override;
 
-    static Glib::RefPtr<Application> create(const std::string &cfg_file_name, int config_id);
+    static Glib::RefPtr<Application> create(const std::string& cfg_file_name, int config_id);
 
     void on_startup() override;
 
@@ -44,17 +44,16 @@ public:
     //void OnSimLoadFileChosen(int response_type);
 
     Simulation simulation_;
-    Window *window_;
+    Window* window_;
 
 protected:
-
     void ConnectActions();
 
     void CreateWindow();
 
-    void ConfigureFileChoosers(Window &window);
+    void ConfigureFileChoosers(Window& window);
 
-    void ScreenshotsSave(const std::string &dirname);
+    void ScreenshotsSave(const std::string& dirname);
 
     static Glib::RefPtr<Gio::Menu> CreateMenubar();
 

@@ -7,9 +7,9 @@
 namespace cirsim {
 
 TimeSpan::TimeSpan(std::size_t start, std::size_t end)
-        : start_(start),
-          end_(end),
-          length_(end - start + 1) {
+    : start_(start),
+      end_(end),
+      length_(end - start + 1) {
 }
 
 TimeSpan::~TimeSpan()

@@ -14,8 +14,8 @@ namespace cirsim {
 
 class ColCellAtomPiston : public ColNext {
 public:
-    explicit ColCellAtomPiston(mpf_class next_collision_time, CellAtom &cell_atom,
-                               LockCell &lock_cell);
+    explicit ColCellAtomPiston(mpf_class next_collision_time, CellAtom& cell_atom,
+                               LockCell& lock_cell);
 
     ~ColCellAtomPiston() override;
 
@@ -23,11 +23,11 @@ public:
 
     [[nodiscard]] std::string ColDetails() const override;
 
-    void Apply(const ColApplyEnv &env) override;
+    void Apply(const ColApplyEnv& env) override;
 
 protected:
-    CellAtom &cell_atom_;
-    LockCell &lock_cell_;
+    CellAtom& cell_atom_;
+    LockCell& lock_cell_;
 };
 
 } // namespace cirsim

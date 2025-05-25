@@ -15,7 +15,7 @@ class LockGrid;
 class LockGridCell {
 public:
     explicit LockGridCell(std::size_t cell_index_x, std::size_t cell_index_y,
-                          const Vec &cell_min, const Vec &cell_max,
+                          const Vec& cell_min, const Vec& cell_max,
                           bool is_open);
 
     virtual ~LockGridCell();
@@ -33,12 +33,12 @@ public:
     // accessible to atom
     const bool is_open_;
     // parent_grid
-    LockGrid *parent_grid_;
+    LockGrid* parent_grid_;
     // neighboring cells
-    LockGridCell *cell_beyond_min_x_;
-    LockGridCell *cell_beyond_min_y_;
-    LockGridCell *cell_beyond_max_x_;
-    LockGridCell *cell_beyond_max_y_;
+    LockGridCell* cell_beyond_min_x_;
+    LockGridCell* cell_beyond_min_y_;
+    LockGridCell* cell_beyond_max_x_;
+    LockGridCell* cell_beyond_max_y_;
 };
 
 } // namespace cirsim

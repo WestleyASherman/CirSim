@@ -10,8 +10,8 @@
 
 namespace cirsim {
 
-MovCellAtomPiston::MovCellAtomPiston(Simulation &sim)
-        : MovFinder(sim) {
+MovCellAtomPiston::MovCellAtomPiston(Simulation& sim)
+    : MovFinder(sim) {
 }
 
 MovCellAtomPiston::~MovCellAtomPiston()
@@ -21,13 +21,13 @@ std::string MovCellAtomPiston::FinderName() const {
     return "MovCellAtomPiston";
 }
 
-void MovCellAtomPiston::NextCollision(std::unique_ptr<ColNext> &col) {
-    const mpf_class &zero = MpfConst::zero();
+void MovCellAtomPiston::NextCollision(std::unique_ptr<ColNext>& col) {
+    const mpf_class& zero = MpfConst::zero();
 
     // cell atoms with grid atom
 
-    for (CellAtom &cell_atom: sim_.cell_atoms_) {
-        LockCell &lock_cell = *(cell_atom.lock_cell_);
+    for (CellAtom& cell_atom : sim_.cell_atoms_) {
+        LockCell& lock_cell = *(cell_atom.lock_cell_);
 
         const mpf_class vel_dif = lock_cell.GetPistonVel() - cell_atom.vel_;
         if (vel_dif > zero) {
@@ -35,8 +35,8 @@ void MovCellAtomPiston::NextCollision(std::unique_ptr<ColNext> &col) {
             const mpf_class time(pos_dif / vel_dif);
             if (time < col->next_collision_time_) {
                 col = std::make_unique<ColCellAtomPiston>(
-                        std::max(time, zero),
-                        cell_atom, lock_cell
+                    std::max(time, zero),
+                    cell_atom, lock_cell
                 );
             }
         }

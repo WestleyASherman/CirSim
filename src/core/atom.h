@@ -15,14 +15,14 @@ class SimCounter;
 
 class Atom : public Entity {
 public:
-    explicit Atom(const AtomCfg &cfg);
+    explicit Atom(const AtomCfg& cfg);
 
     ~Atom() override;
 
     [[nodiscard]] virtual mpf_class CalcKinEnergy() const = 0;
 
 protected:
-    const AtomCfg &atom_cfg_;
+    const AtomCfg& atom_cfg_;
 
 };
 

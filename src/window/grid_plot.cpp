@@ -6,9 +6,9 @@
 
 namespace cirsim {
 
-GridPlot::GridPlot(Window &window, const BinGrid &bin_grid)
-        : Plot(window),
-          bin_grid_(bin_grid) {
+GridPlot::GridPlot(Window& window, const BinGrid& bin_grid)
+    : Plot(window),
+      bin_grid_(bin_grid) {
 }
 
 GridPlot::~GridPlot()

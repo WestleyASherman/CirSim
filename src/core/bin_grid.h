@@ -16,27 +16,27 @@ namespace cirsim {
 
 class BinGrid : public Entity {
 public:
-    explicit BinGrid(const BinGridCfg &cfg,
-                     std::vector<CellAtom *> cell_atoms,
-                     std::vector<GridAtom *> grid_atoms);
+    explicit BinGrid(const BinGridCfg& cfg,
+                     std::vector<CellAtom*> cell_atoms,
+                     std::vector<GridAtom*> grid_atoms);
 
     ~BinGrid() override;
 
     [[nodiscard]] std::string GetName() const;
 
-    [[nodiscard]] const GridBin &GetTotalBin() const;
+    [[nodiscard]] const GridBin& GetTotalBin() const;
 
-    [[nodiscard]] const std::vector<GridBin> &GetAllBins() const;
+    [[nodiscard]] const std::vector<GridBin>& GetAllBins() const;
 
-    [[nodiscard]] GridBin &DecideBin(const Vec &pos);
+    [[nodiscard]] GridBin& DecideBin(const Vec& pos);
 
-    [[nodiscard]] GridBin &GetBin(std::size_t index_x, std::size_t index_y);
+    [[nodiscard]] GridBin& GetBin(std::size_t index_x, std::size_t index_y);
 
     [[nodiscard]] std::size_t CalcBinIndex(std::size_t index_x, std::size_t index_y) const;
 
-    [[nodiscard]] std::size_t DecideBinIndexX(const mpf_class &pos_x) const;
+    [[nodiscard]] std::size_t DecideBinIndexX(const mpf_class& pos_x) const;
 
-    [[nodiscard]] std::size_t DecideBinIndexY(const mpf_class &pos_y) const;
+    [[nodiscard]] std::size_t DecideBinIndexY(const mpf_class& pos_y) const;
 
     void CountTimeStep();
 
@@ -44,17 +44,17 @@ public:
     const std::size_t n_cells_y_;
 
 protected:
-    static Vec CalcPosToIndex(const BinGridCfg &cfg);
+    static Vec CalcPosToIndex(const BinGridCfg& cfg);
 
     static mpf_class CalcPosToIndex(std::size_t n_cells,
-                                    const mpf_class &grid_min,
-                                    const mpf_class &grid_max);
+                                    const mpf_class& grid_min,
+                                    const mpf_class& grid_max);
 
-    static GridBin CreateTotalBin(const BinGridCfg &cfg);
+    static GridBin CreateTotalBin(const BinGridCfg& cfg);
 
-    static std::vector<GridBin> CreateAllBins(const BinGridCfg &cfg);
+    static std::vector<GridBin> CreateAllBins(const BinGridCfg& cfg);
 
-    const BinGridCfg &bin_grid_cfg_;
+    const BinGridCfg& bin_grid_cfg_;
 
     const long max_cell_index_x_;
     const long max_cell_index_y_;
@@ -62,8 +62,8 @@ protected:
     const Vec grid_max_;
     const Vec pos_to_index_;
     const long grid_lock_iteration_;
-    std::vector<CellAtom *> cell_atoms_;
-    std::vector<GridAtom *> grid_atoms_;
+    std::vector<CellAtom*> cell_atoms_;
+    std::vector<GridAtom*> grid_atoms_;
     GridBin total_bin_;
     std::vector<GridBin> all_bins_;
 

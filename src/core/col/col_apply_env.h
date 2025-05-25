@@ -5,19 +5,17 @@
 #ifndef CIRSIM_COL_APPLY_ENV_H
 #define CIRSIM_COL_APPLY_ENV_H
 
-#include <gmpxx.h>
-
 namespace cirsim {
 
 class SimCounter;
 
 class ColApplyEnv {
 public:
-    explicit ColApplyEnv(const SimCounter &sim_counter);
+    explicit ColApplyEnv(const SimCounter& sim_counter);
 
     virtual ~ColApplyEnv();
 
-    const SimCounter &sim_counter_;
+    const SimCounter& sim_counter_;
 };
 
 } // namespace cirsim

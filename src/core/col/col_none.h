@@ -19,7 +19,7 @@ public:
 
     [[nodiscard]] std::string ColDetails() const override;
 
-    void Apply(const ColApplyEnv &env) override;
+    void Apply(const ColApplyEnv& env) override;
 };
 
 } // namespace cirsim

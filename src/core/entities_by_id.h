@@ -13,13 +13,13 @@
 
 namespace cirsim {
 
-template<typename T>
+template <typename T>
 class EntitiesById {
 public:
-    explicit EntitiesById(std::vector<T> &entities) {
+    explicit EntitiesById(std::vector<T>& entities) {
         entities_by_id_.reserve(entities.size());
-        for (T &entity: entities) {
-            std::pair<std::string, T *> entry{entity.GetId(), &entity};
+        for (T& entity : entities) {
+            std::pair<std::string, T*> entry{entity.GetId(), &entity};
             bool is_unique = entities_by_id_.insert(entry).second;
             if (!is_unique) {
                 std::string msg = "Duplicate ID (" + entity.GetId() + ")";
@@ -30,14 +30,14 @@ public:
 
     virtual ~EntitiesById() = default;
 
-    T *Get(const std::string &entity_id,
-           const std::string &requesting_id,
-           const std::string &intended_use) {
+    T* Get(const std::string& entity_id,
+           const std::string& requesting_id,
+           const std::string& intended_use) {
         auto cell_iter = entities_by_id_.find(entity_id);
         if (cell_iter == entities_by_id_.end()) {
             std::string msg = "Missing entity " + entity_id
-                              + " requested by " + requesting_id
-                              + " to be used as " + intended_use;
+                + " requested by " + requesting_id
+                + " to be used as " + intended_use;
             throw UsrMsgError(msg);
         }
         return cell_iter->second;
@@ -45,7 +45,7 @@ public:
     }
 
 protected:
-    std::unordered_map<std::string, T *> entities_by_id_;
+    std::unordered_map<std::string, T*> entities_by_id_;
 };
 
 } // namespace cirsim

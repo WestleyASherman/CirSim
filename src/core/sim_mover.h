@@ -16,18 +16,18 @@ class Simulation;
 
 class SimMover {
 public:
-    explicit SimMover(Simulation &sim);
+    explicit SimMover(Simulation& sim);
 
     virtual ~SimMover();
 
-    void FindAndApplyNextCollision(mpf_class &step_time_remaining) const;
+    void FindAndApplyNextCollision(mpf_class& step_time_remaining) const;
 
 protected:
-    void MovePositionsByTimeIncrement(const mpf_class &time_increment) const;
+    void MovePositionsByTimeIncrement(const mpf_class& time_increment) const;
 
-    static std::vector<std::unique_ptr<MovFinder>> CreateMovFinders(Simulation &sim);
+    static std::vector<std::unique_ptr<MovFinder>> CreateMovFinders(Simulation& sim);
 
-    Simulation &sim_;
+    Simulation& sim_;
     const std::vector<std::unique_ptr<MovFinder>> mov_finders_;
     const ColApplyEnv col_apply_env_;
 };

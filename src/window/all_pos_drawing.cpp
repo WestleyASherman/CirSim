@@ -4,9 +4,8 @@
 
 #include "all_pos_drawing.h"
 
-#include <iostream>
-
 #include "application.h"
+#include "vec_dbl.h"
 #include "window.h"
 
 namespace cirsim {
@@ -16,12 +15,12 @@ const double AllPosDrawing::TWO_PI = 2.0 * M_PI;
 const double AllPosDrawing::CLIP_Y_MIN = -10.0;
 const double AllPosDrawing::CLIP_Y_MAX = 10.0;
 
-AllPosDrawing::AllPosDrawing(Window &window)
-        : PosDrawing(window),
-          mouse_regions_{},
-          mouse_region_(nullptr) {
+AllPosDrawing::AllPosDrawing(Window& window)
+    : PosDrawing(window),
+      mouse_regions_{},
+      mouse_region_(nullptr) {
     auto mouse_motion_fun
-            = sigc::mem_fun(*this, &AllPosDrawing::on_mouse_motion);
+        = sigc::mem_fun(*this, &AllPosDrawing::on_mouse_motion);
     signal_motion_notify_event().connect(mouse_motion_fun);
     add_events(Gdk::POINTER_MOTION_MASK);
 }
@@ -29,12 +28,12 @@ AllPosDrawing::AllPosDrawing(Window &window)
 AllPosDrawing::~AllPosDrawing()
 = default;
 
-bool AllPosDrawing::on_mouse_motion(GdkEventMotion *motion_event) {
+bool AllPosDrawing::on_mouse_motion(const GdkEventMotion* motion_event) {
     gdouble mouse_x = motion_event->x;
     gdouble mouse_y = motion_event->y;
 
-    MouseRegion *found_region = nullptr;
-    for (MouseRegion &query_region: mouse_regions_) {
+    MouseRegion* found_region = nullptr;
+    for (MouseRegion& query_region : mouse_regions_) {
         if (query_region.Contains(mouse_x, mouse_y)) {
             found_region = &query_region;
             break;
@@ -43,19 +42,19 @@ bool AllPosDrawing::on_mouse_motion(GdkEventMotion *motion_event) {
 
     if (found_region != mouse_region_) {
         mouse_region_ = found_region;
-        const std::string &text = mouse_region_ == nullptr ? "" : mouse_region_->text_;
+        const std::string& text = mouse_region_ == nullptr ? "" : mouse_region_->text_;
         set_tooltip_text(text);
     }
 
     return false;
 }
 
-bool AllPosDrawing::on_draw(const Cairo::RefPtr<Cairo::Context> &cr) {
+bool AllPosDrawing::on_draw(const Cairo::RefPtr<Cairo::Context>& cr) {
     SimToPix pix = EstablishSimToPix();
 
     DrawBackground(cr, pix);
 
-    Simulation &simulation = window_.application_.simulation_;
+    Simulation& simulation = window_.application_.simulation_;
 
     UpdateMouseOverRegions(pix, simulation);
 
@@ -70,7 +69,7 @@ bool AllPosDrawing::on_draw(const Cairo::RefPtr<Cairo::Context> &cr) {
     return true;
 }
 
-void AllPosDrawing::UpdateMouseOverRegions(const SimToPix &pix, const Simulation &simulation) {
+void AllPosDrawing::UpdateMouseOverRegions(const SimToPix& pix, const Simulation& simulation) {
     /*
     const std::vector<Cell *> all_cells = simulation.cells_manager_.all_cells_;
     mouse_regions_.clear();
@@ -88,15 +87,15 @@ void AllPosDrawing::UpdateMouseOverRegions(const SimToPix &pix, const Simulation
     }*/
 }
 
-void AllPosDrawing::DrawLockCells(const Cairo::RefPtr<Cairo::Context> &cr,
-                                  const SimToPix &pix, const Simulation &simulation) {
-    for (const LockCell &lock_cell: simulation.lock_cells_) {
+void AllPosDrawing::DrawLockCells(const Cairo::RefPtr<Cairo::Context>& cr,
+                                  const SimToPix& pix, const Simulation& simulation) {
+    for (const LockCell& lock_cell : simulation.lock_cells_) {
         DrawLockCell(cr, pix, lock_cell);
     }
 }
 
-void AllPosDrawing::DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
-                                 const SimToPix &pix, const LockCell &lock_cell) {
+void AllPosDrawing::DrawLockCell(const Cairo::RefPtr<Cairo::Context>& cr,
+                                 const SimToPix& pix, const LockCell& lock_cell) {
 
     VecDbl rev_inner_vertex(lock_cell.rev_inner_vertex_);
     VecDbl rev_outer_vertex(lock_cell.rev_outer_vertex_);
@@ -168,22 +167,23 @@ void AllPosDrawing::DrawLockCell(const Cairo::RefPtr<Cairo::Context> &cr,
              piston_outer_end.y());
 }
 
-void AllPosDrawing::DrawLockGrids(const Cairo::RefPtr<Cairo::Context> &cr,
-                                  const SimToPix &pix, const Simulation &simulation) {
-    for (const LockGrid &lock_grid: simulation.lock_grids_) {
+void AllPosDrawing::DrawLockGrids(const Cairo::RefPtr<Cairo::Context>& cr,
+                                  const SimToPix& pix, const Simulation& simulation) {
+    for (const LockGrid& lock_grid : simulation.lock_grids_) {
         DrawLockGrid(cr, pix, lock_grid);
     }
 }
 
-void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
-                                 const SimToPix &pix, const LockGrid &lock_grid) {
+void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context>& cr,
+                                 const SimToPix& pix, const LockGrid& lock_grid) {
     double grid_min_x = lock_grid.GridMinX().get_d();
     double grid_min_y = lock_grid.GridMinY().get_d();
     double grid_max_x = lock_grid.GridMaxX().get_d();
     double grid_max_y = lock_grid.GridMaxY().get_d();
 
     cr->set_source_rgb(0.0, 0.0, 0.8);
-    for (const LockGridCell &cell: lock_grid.open_cells_) {
+    for (const std::reference_wrapper<LockGridCell> cell_wrapper : lock_grid.open_cells_) {
+        LockGridCell& cell = cell_wrapper.get();
         double cell_min_x = cell.cell_min_.x().get_d();
         double cell_min_y = cell.cell_min_.y().get_d();
         double cell_max_x = cell.cell_max_.x().get_d();
@@ -199,28 +199,28 @@ void AllPosDrawing::DrawLockGrid(const Cairo::RefPtr<Cairo::Context> &cr,
         cr->set_source_rgb(0.0, 0.0, 0.4);
     }
 
-    for (const mpf_class &x_boundary: lock_grid.x_boundaries_) {
+    for (const mpf_class& x_boundary : lock_grid.x_boundaries_) {
         double x = x_boundary.get_d();
         DrawLineVrt(cr, pix, x, grid_min_y, grid_max_y);
     }
 
-    for (const mpf_class &y_boundary: lock_grid.y_boundaries_) {
+    for (const mpf_class& y_boundary : lock_grid.y_boundaries_) {
         double y = y_boundary.get_d();
         DrawLineHrz(cr, pix, grid_min_x, grid_max_x, y);
     }
 }
 
-void AllPosDrawing::DrawCellAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
-                                  const SimToPix &pix, const Simulation &simulation) {
-    for (const CellAtom &cell_atom: simulation.cell_atoms_) {
-        const LockCell &lock_cell = *(cell_atom.lock_cell_);
+void AllPosDrawing::DrawCellAtoms(const Cairo::RefPtr<Cairo::Context>& cr,
+                                  const SimToPix& pix, const Simulation& simulation) {
+    for (const CellAtom& cell_atom : simulation.cell_atoms_) {
+        const LockCell& lock_cell = *(cell_atom.lock_cell_);
         DrawCellAtom(cr, pix, cell_atom, lock_cell);
     }
 }
 
-void AllPosDrawing::DrawCellAtom(const Cairo::RefPtr<Cairo::Context> &cr,
-                                 const SimToPix &pix, const CellAtom &cell_atom,
-                                 const LockCell &lock_cell) {
+void AllPosDrawing::DrawCellAtom(const Cairo::RefPtr<Cairo::Context>& cr,
+                                 const SimToPix& pix, const CellAtom& cell_atom,
+                                 const LockCell& lock_cell) {
     VecDbl atom_point(lock_cell.GetAtomPoint(cell_atom.pos_));
 
     // outer outline
@@ -236,24 +236,24 @@ void AllPosDrawing::DrawCellAtom(const Cairo::RefPtr<Cairo::Context> &cr,
     DrawDot(cr, pix, atom_point.x(), atom_point.y(), 1.0);
 }
 
-void AllPosDrawing::DrawGridAtoms(const Cairo::RefPtr<Cairo::Context> &cr,
-                                  const SimToPix &pix, const Simulation &simulation) {
-    for (const GridAtom &grid_atom: simulation.grid_atoms_) {
+void AllPosDrawing::DrawGridAtoms(const Cairo::RefPtr<Cairo::Context>& cr,
+                                  const SimToPix& pix, const Simulation& simulation) {
+    for (const GridAtom& grid_atom : simulation.grid_atoms_) {
         DrawGridAtom(cr, pix, grid_atom);
     }
 }
 
-void AllPosDrawing::DrawGridAtom(const Cairo::RefPtr<Cairo::Context> &cr,
-                                 const SimToPix &pix, const GridAtom &grid_atom) {
+void AllPosDrawing::DrawGridAtom(const Cairo::RefPtr<Cairo::Context>& cr,
+                                 const SimToPix& pix, const GridAtom& grid_atom) {
     if (grid_atom.grid_cell_ != nullptr) {
-        const LockGridCell &grid_cell = *(grid_atom.grid_cell_);
+        const LockGridCell& grid_cell = *(grid_atom.grid_cell_);
         const VecDbl cell_min(grid_cell.cell_min_);
         const VecDbl cell_max(grid_cell.cell_max_);
         cr->set_source_rgb(0.0, 0.2, 1.0);
         FillRectangle(
-                cr, pix,
-                cell_min.x(), cell_max.x(),
-                cell_min.y(), cell_max.y()
+            cr, pix,
+            cell_min.x(), cell_max.x(),
+            cell_min.y(), cell_max.y()
         );
     }
     VecDbl pos(grid_atom.pos_);

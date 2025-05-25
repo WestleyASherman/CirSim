@@ -6,9 +6,9 @@
 
 namespace cirsim {
 
-Cell::Cell(const CellCfg &cfg)
-        : Entity(cfg),
-          cell_cfg_(cfg) {
+Cell::Cell(const CellCfg& cfg)
+    : Entity(cfg),
+      cell_cfg_(cfg) {
 }
 
 Cell::~Cell()

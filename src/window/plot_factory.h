@@ -12,7 +12,7 @@ namespace cirsim {
 
 class PlotFactory {
 public:
-    explicit PlotFactory(Window &window, const Simulation &sim);
+    explicit PlotFactory(Window& window, const Simulation& sim);
 
     virtual ~PlotFactory();
 
@@ -20,8 +20,8 @@ public:
     CreateGridCountPlots() const;
 
 protected:
-    Window &window_;
-    const Simulation &sim_;
+    Window& window_;
+    const Simulation& sim_;
 
 };
 

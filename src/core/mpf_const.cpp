@@ -15,23 +15,23 @@ void MpfConst::init() {
     two_ = mpf_class("2.0");
 }
 
-const mpf_class &MpfConst::neg_one() {
+const mpf_class& MpfConst::neg_one() {
     return neg_one_;
 }
 
-const mpf_class &MpfConst::half() {
+const mpf_class& MpfConst::half() {
     return half_;
 }
 
-const mpf_class &MpfConst::zero() {
+const mpf_class& MpfConst::zero() {
     return zero_;
 }
 
-const mpf_class &MpfConst::one() {
+const mpf_class& MpfConst::one() {
     return one_;
 }
 
-const mpf_class &MpfConst::two() {
+const mpf_class& MpfConst::two() {
     return two_;
 }
 

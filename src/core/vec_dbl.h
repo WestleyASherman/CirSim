@@ -11,17 +11,17 @@ namespace cirsim {
 
 class VecDbl {
 public:
-    explicit VecDbl(const Vec &vec);
+    explicit VecDbl(const Vec& vec);
 
     explicit VecDbl(double x, double y);
 
     virtual ~VecDbl();
 
-    [[nodiscard]] const double &x() const;
+    [[nodiscard]] const double& x() const;
 
-    [[nodiscard]] const double &y() const;
+    [[nodiscard]] const double& y() const;
 
-    static VecDbl Add(const VecDbl &v1, const VecDbl &v2);
+    static VecDbl Add(const VecDbl& v1, const VecDbl& v2);
 
 protected:
     const double x_;

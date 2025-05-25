@@ -6,7 +6,7 @@
 
 namespace cirsim {
 
-UsrMsgError::UsrMsgError(const std::string &message)
+UsrMsgError::UsrMsgError(const std::string& message)
         : std::runtime_error(message) {
 }
 

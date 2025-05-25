@@ -6,8 +6,8 @@
 
 namespace cirsim {
 
-Entity::Entity(const EntityCfg &entity_cfg)
-        : entity_cfg_(entity_cfg) {
+Entity::Entity(const EntityCfg& entity_cfg)
+    : entity_cfg_(entity_cfg) {
 }
 
 Entity::~Entity()

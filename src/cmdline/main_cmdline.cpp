@@ -4,12 +4,12 @@
 #include <iostream>
 #include <memory>
 
-#include "usr_msg_error.h"
 #include "configs.h"
-#include "simulation.h"
 #include "mpf_const.h"
+#include "simulation.h"
+#include "usr_msg_error.h"
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
 
     if (argc < 2 || 3 < argc) {
         std::cerr << "Usage: $ " << argv[0] << " config.txt [config_id]" << std::endl;
@@ -18,8 +18,8 @@ int main(int argc, char *argv[]) {
     try {
         std::string cfg_file_name(argv[1]);
         int config_id = argc > 2
-                        ? cirsim::Configs::ParseConfigId(argv[2])
-                        : cirsim::Configs::UNDEFINED_CONFIG_ID;
+            ? cirsim::Configs::ParseConfigId(argv[2])
+            : cirsim::Configs::UNDEFINED_CONFIG_ID;
 
         mpf_set_default_prec(cirsim::MpfConst::NUMERIC_PRECISION);
         cirsim::MpfConst::init();
@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
         }
         std::cout << simulation.OutputRow() << std::endl;
 
-    } catch (cirsim::UsrMsgError &e) {
+    } catch (cirsim::UsrMsgError& e) {
         std::cerr << e.what() << std::endl;
         return EXIT_FAILURE;
     }

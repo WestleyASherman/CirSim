@@ -4,18 +4,17 @@
 
 #include "col_cell_atom_piston.h"
 #include "col_vel_pair.h"
-#include "../usr_msg_error.h"
 
 #include <utility>
 #include <sstream>
 
 namespace cirsim {
 
-ColCellAtomPiston::ColCellAtomPiston(mpf_class next_collision_time, CellAtom &cell_atom,
-                                     LockCell &lock_cell)
-        : ColNext(std::move(next_collision_time)),
-          cell_atom_(cell_atom),
-          lock_cell_(lock_cell) {
+ColCellAtomPiston::ColCellAtomPiston(mpf_class next_collision_time, CellAtom& cell_atom,
+                                     LockCell& lock_cell)
+    : ColNext(std::move(next_collision_time)),
+      cell_atom_(cell_atom),
+      lock_cell_(lock_cell) {
 }
 
 ColCellAtomPiston::~ColCellAtomPiston()
@@ -28,15 +27,15 @@ std::string ColCellAtomPiston::ColName() const {
 std::string ColCellAtomPiston::ColDetails() const {
     std::ostringstream ss;
     ss << "("
-       << " cell_atom_pos=" << cell_atom_.pos_
-       << " cell_atom_vel=" << cell_atom_.vel_
-       << ")";
+        << " cell_atom_pos=" << cell_atom_.pos_
+        << " cell_atom_vel=" << cell_atom_.vel_
+        << ")";
     return ss.str();
 }
 
-void ColCellAtomPiston::Apply(const ColApplyEnv &env) {
-    const mpf_class &cell_atom_mass = cell_atom_.mass_;
-    const mpf_class &piston_mass = lock_cell_.GetPistonMass();
+void ColCellAtomPiston::Apply(const ColApplyEnv& env) {
+    const mpf_class& cell_atom_mass = cell_atom_.mass_;
+    const mpf_class& piston_mass = lock_cell_.GetPistonMass();
     if (cell_atom_mass == piston_mass) {
         const mpf_class tmp_vel = lock_cell_.GetPistonVel();
         lock_cell_.SetPistonVel(cell_atom_.vel_);
@@ -44,8 +43,8 @@ void ColCellAtomPiston::Apply(const ColApplyEnv &env) {
     } else {
         const mpf_class piston_vel = lock_cell_.GetPistonVel();
         ColVelPair vel_pair = ColVelPair::Collide(
-                cell_atom_mass, piston_mass,
-                cell_atom_.vel_, piston_vel
+            cell_atom_mass, piston_mass,
+            cell_atom_.vel_, piston_vel
         );
         //if (vel_pair.v1_ > mpf_class(1e20) || vel_pair.v2_ > mpf_class(1e20)) {
         //    std::ostringstream ss;

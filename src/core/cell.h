@@ -14,12 +14,12 @@ class SimCounter;
 
 class Cell : public Entity {
 public:
-    explicit Cell(const CellCfg &cfg);
+    explicit Cell(const CellCfg& cfg);
 
     ~Cell() override;
 
 protected:
-    const CellCfg &cell_cfg_;
+    const CellCfg& cell_cfg_;
 
 };
 

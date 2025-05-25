@@ -11,21 +11,20 @@ namespace cirsim {
 
 class GridCountPlot : public GridPlot {
 public:
-    explicit GridCountPlot(Window &window, const BinGrid &bin_grid);
+    explicit GridCountPlot(Window& window, const BinGrid& bin_grid);
 
     ~GridCountPlot() override;
 
     std::string GetName() const override;
 
 protected:
+    bool on_draw(const Cairo::RefPtr<Cairo::Context>& cr) override;
 
-    bool on_draw(const Cairo::RefPtr<Cairo::Context> &cr) override;
+    void DrawPlot(const Cairo::RefPtr<Cairo::Context>& cr,
+                  const SimToPix& pix) const;
 
-    void DrawPlot(const Cairo::RefPtr<Cairo::Context> &cr,
-                  const SimToPix &pix) const;
-
-    void DrawGridBin(const Cairo::RefPtr<Cairo::Context> &cr,
-                     const SimToPix &pix, const GridBin &grid_bin) const;
+    void DrawGridBin(const Cairo::RefPtr<Cairo::Context>& cr,
+                     const SimToPix& pix, const GridBin& grid_bin) const;
 
     const std::string name_;
 };

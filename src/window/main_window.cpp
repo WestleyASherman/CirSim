@@ -1,5 +1,4 @@
 #include <gmpxx.h>
-#include <gtkmm/main.h>
 
 #include <iostream>
 
@@ -8,8 +7,7 @@
 #include "application.h"
 #include "mpf_const.h"
 
-int main(int argc, char *argv[]) {
-
+int main(int argc, char* argv[]) {
     if (argc < 2 || 3 < argc) {
         std::cerr << "Usage: $ " << argv[0] << " config.txt [config_id]" << std::endl;
         std::exit(EXIT_FAILURE);
@@ -17,18 +15,17 @@ int main(int argc, char *argv[]) {
     try {
         std::string cfg_file_name(argv[1]);
         int config_id = argc > 2
-                        ? cirsim::Configs::ParseConfigId(argv[2])
-                        : cirsim::Configs::UNDEFINED_CONFIG_ID;
+            ? cirsim::Configs::ParseConfigId(argv[2])
+            : cirsim::Configs::UNDEFINED_CONFIG_ID;
 
         mpf_set_default_prec(cirsim::MpfConst::NUMERIC_PRECISION);
         cirsim::MpfConst::init();
 
         Glib::RefPtr<cirsim::Application> application
-                = cirsim::Application::create(cfg_file_name, config_id);
+            = cirsim::Application::create(cfg_file_name, config_id);
 
         return application->run();
-    }
-    catch (cirsim::UsrMsgError &e) {
+    } catch (cirsim::UsrMsgError& e) {
         std::cerr << e.what() << std::endl;
         return EXIT_FAILURE;
     }

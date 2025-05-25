@@ -7,8 +7,8 @@
 namespace cirsim {
 
 CellDimCfg::CellDimCfg(std::string id, std::size_t n_cells)
-        : EntityCfg(std::move(id)),
-          n_cells_(n_cells) {
+    : EntityCfg(std::move(id)),
+      n_cells_(n_cells) {
 }
 
 CellDimCfg::~CellDimCfg()

@@ -21,7 +21,7 @@ public:
 
     [[nodiscard]] virtual std::string ColDetails() const = 0;
 
-    virtual void Apply(const ColApplyEnv &env) = 0;
+    virtual void Apply(const ColApplyEnv& env) = 0;
 
     const mpf_class next_collision_time_;
 };
