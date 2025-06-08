@@ -13,7 +13,6 @@
 #include <gtkmm/notebook.h>
 #include <gtkmm/textview.h>
 #include <gtkmm/scrolledwindow.h>
-#include <gtkmm/filechooserdialog.h>
 
 #include "../core/simulation.h"
 #include "all_pos_drawing.h"
@@ -33,6 +32,8 @@ public:
     ~Window() override;
 
     void DrawSimulation();
+
+    void DoAnimationStep();
 
     int NotebookPageCount() const;
 

@@ -26,11 +26,13 @@ int Configs::ParseConfigId(const std::string& config_id_text) {
 
 std::unique_ptr<Config> Configs::Create(const std::string& cfg_file_name, int config_id) {
     if (config_id == UNDEFINED_CONFIG_ID) {
-        config_id = 0;
+        config_id = 1;
     }
     switch (config_id) {
         case 0:
             return InitialConfigs::Create0(cfg_file_name);
+        case 1:
+            return InitialConfigs::Create1(cfg_file_name);
         default:
             std::stringstream ss;
             ss << "Unrecognised config ID: " << config_id;

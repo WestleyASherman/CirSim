@@ -102,6 +102,16 @@ void Window::DrawSimulation() {
     UpdateTextView();
 }
 
+void Window::DoAnimationStep() {
+    std::size_t remaining_steps = 3;
+    while (remaining_steps > 0) {
+        application_.simulation_.DoTimeStep();
+        remaining_steps--;
+    }
+    OnSimulationChanged();
+    DrawSimulation();
+}
+
 int Window::NotebookPageCount() const {
     return main_notebook_.get_n_pages();
 }

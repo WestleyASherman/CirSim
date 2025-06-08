@@ -1,5 +1,12 @@
 
 #####################
+#  2025 Jun 08 Sun  #
+#####################
+
+! Backup after initial README with animation
+tar czvf arcv/cirsim250608A.tgz cirsim
+
+#####################
 #  2025 May 24 Sat  #
 #####################
 

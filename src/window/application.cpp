@@ -18,8 +18,10 @@ Application::Application(const std::string& cfg_file_name, int config_id)
       simulation_(cfg_file_name, config_id),
       window_(nullptr),
       img_file_chooser_("Save Screenshots", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER),
-      screenshot_requests_(*this) {
-    Glib::set_application_name("MemSim");
+      anim_file_chooser_("Save Animation", Gtk::FILE_CHOOSER_ACTION_SELECT_FOLDER),
+      screenshot_requests_(*this),
+      animation_requests_(*this) {
+    Glib::set_application_name("CirSim");
 }
 
 Application::~Application() = default;
@@ -55,6 +57,10 @@ void Application::OnImgSaveClicked() {
     img_file_chooser_.show();
 }
 
+void Application::OnAnimSaveClicked() {
+    anim_file_chooser_.show();
+}
+
 void Application::OnImgSaveDirChosen(int response_type) {
     img_file_chooser_.hide();
     if (response_type == Gtk::RESPONSE_OK && window_) {
@@ -62,8 +68,16 @@ void Application::OnImgSaveDirChosen(int response_type) {
     }
 }
 
+void Application::OnAnimSaveDirChosen(int response_type) {
+    anim_file_chooser_.hide();
+    if (response_type == Gtk::RESPONSE_OK && window_) {
+        AnimationSave(anim_file_chooser_.get_current_folder());
+    }
+}
+
 void Application::ConnectActions() {
     add_action("img_save", sigc::mem_fun(*this, &Application::OnImgSaveClicked));
+    add_action("animation", sigc::mem_fun(*this, &Application::OnAnimSaveClicked));
     add_action("quit", sigc::mem_fun(*this, &Application::OnQuitClicked));
 }
 
@@ -85,7 +99,7 @@ void Application::CreateWindow() {
 // https://developer-old.gnome.org/gtkmm-tutorial/stable/sec-filechooser.html.en#recentfiles-example
 // http://transit.iut2.upmf-grenoble.fr/doc/gtkmm-3.0/tutorial/html/sec-dialogs-filechooserdialog.html
 void Application::ConfigureFileChoosers(Window& window) {
-    std::vector<Gtk::FileChooserDialog*> file_choosers{&img_file_chooser_};
+    std::vector<Gtk::FileChooserDialog*> file_choosers{&img_file_chooser_, &anim_file_chooser_};
     for (Gtk::FileChooserDialog* file_chooser : file_choosers) {
         file_chooser->set_parent_window(window_->get_window());
         file_chooser->set_transient_for(*window_);
@@ -97,7 +111,11 @@ void Application::ConfigureFileChoosers(Window& window) {
                      .connect(sigc::mem_fun(*this, &Application::OnImgSaveDirChosen));
     img_file_chooser_.add_button("Save Screenshots", Gtk::RESPONSE_OK);
     img_file_chooser_.set_current_folder("../cirres");
-    //file_chooser_.set_parent_window(*window_);
+
+    anim_file_chooser_.signal_response()
+                      .connect(sigc::mem_fun(*this, &Application::OnAnimSaveDirChosen));
+    anim_file_chooser_.add_button("Save Animation", Gtk::RESPONSE_OK);
+    anim_file_chooser_.set_current_folder("../cirres/anim");
 }
 
 // https://stackoverflow.com/questions/52265773/gtkmm-take-a-screen-shot-of-an-drawingarea
@@ -111,9 +129,15 @@ void Application::ScreenshotsSave(const std::string& dirname) {
     }
 }
 
+// https://stackoverflow.com/questions/52265773/gtkmm-take-a-screen-shot-of-an-drawingarea
+void Application::AnimationSave(const std::string& dirname) {
+    animation_requests_.QueueRequests(dirname);
+    auto idle_func = sigc::mem_fun(animation_requests_, &AnimationRequests::OnIdle);
+    Glib::signal_idle().connect(idle_func, Glib::PRIORITY_LOW);
+}
+
 // https://developer-old.gnome.org/gtkmm-tutorial/stable/sec-menus-examples.html.en
 Glib::RefPtr<Gio::Menu> Application::CreateMenubar() {
-
 
     Glib::RefPtr<Gtk::Builder> builder = Gtk::Builder::create();
 
@@ -152,6 +176,12 @@ Glib::ustring Application::CreateMenuBarXml() {
         "        <item>"
         "          <attribute name='label' translatable='yes'>_Load Sim</attribute>"
         "          <attribute name='action'>app.sim_load</attribute>"
+        "        </item>"
+        "      </section>"
+        "      <section>"
+        "        <item>"
+        "          <attribute name='label' translatable='yes'>_Animation</attribute>"
+        "          <attribute name='action'>app.animation</attribute>"
         "        </item>"
         "      </section>"
         "      <section>"

@@ -8,7 +8,7 @@
 #include <gtkmm/application.h>
 #include <gtkmm/filechooserdialog.h>
 
-#include "config.h"
+#include "animation_requests.h"
 #include "simulation.h"
 #include "screenshot_request.h"
 #include "screenshot_requests.h"
@@ -35,7 +35,11 @@ public:
 
     void OnImgSaveClicked();
 
+    void OnAnimSaveClicked();
+
     void OnImgSaveDirChosen(int response_type);
+
+    void OnAnimSaveDirChosen(int response_type);
 
     //void OnSimSaveClicked() const;
 
@@ -55,12 +59,16 @@ protected:
 
     void ScreenshotsSave(const std::string& dirname);
 
+    void AnimationSave(const std::string& dirname);
+
     static Glib::RefPtr<Gio::Menu> CreateMenubar();
 
     static Glib::ustring CreateMenuBarXml();
 
     Gtk::FileChooserDialog img_file_chooser_;
+    Gtk::FileChooserDialog anim_file_chooser_;
     ScreenshotRequests screenshot_requests_;
+    AnimationRequests animation_requests_;
 };
 
 } // namespace cirsim

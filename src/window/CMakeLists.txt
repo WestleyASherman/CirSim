@@ -15,6 +15,7 @@ add_executable(cirsim_window main_window.cpp
         screenshot_requests.cpp screenshot_requests.h
         sim_to_pix.cpp sim_to_pix.h
         window.cpp window.h
+        animation_requests.cpp animation_requests.h
 )
 
 target_include_directories(cirsim_window PUBLIC ${GTKMM_INCLUDE_DIRS})
