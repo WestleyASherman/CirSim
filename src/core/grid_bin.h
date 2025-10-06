@@ -12,11 +12,12 @@ namespace cirsim {
 class GridBin {
 public:
     explicit GridBin(std::size_t bin_index_x, std::size_t bin_index_y,
-                     const Vec& pos_min, const Vec& pos_max);
+                     const Vec& pos_min, const Vec& pos_max,
+                     std::size_t n_lock_iter_counts);
 
     virtual ~GridBin();
 
-    void IncrementCount();
+    void IncrementCount(std::size_t lock_iter_index);
 
     // cell indexes
     const std::size_t bin_index_x_;
@@ -25,7 +26,7 @@ public:
     const Vec pos_min_;
     const Vec pos_max_;
     //
-    std::size_t count_;
+    std::vector<std::size_t> lock_iter_counts_;
 };
 
 } // namespace cirsim

@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "entity_cfg.h"
+#include "rel_count_type.h"
 #include "vec.h"
 
 namespace cirsim {
@@ -20,6 +21,14 @@ public:
                         const Vec& grid_min, const Vec& grid_max,
                         long grid_lock_iteration);
 
+    explicit BinGridCfg(std::string id, std::string name,
+                        std::vector<std::string> cell_atom_ids,
+                        std::vector<std::string> grid_atom_ids,
+                        std::size_t n_cells_x, std::size_t n_cells_y,
+                        const Vec& grid_min, const Vec& grid_max,
+                        std::vector<long> grid_lock_iterations,
+                        RelCountType rel_count_type);
+
     ~BinGridCfg() override;
 
     const std::string name_;
@@ -29,7 +38,8 @@ public:
     const std::size_t n_cells_y_;
     const Vec grid_min_;
     const Vec grid_max_;
-    const long grid_lock_iteration_;
+    const std::vector<long> grid_lock_iterations_;
+    const RelCountType rel_count_type_;
 };
 
 } // namespace cirsim

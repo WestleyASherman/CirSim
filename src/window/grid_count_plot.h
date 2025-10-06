@@ -23,8 +23,21 @@ protected:
     void DrawPlot(const Cairo::RefPtr<Cairo::Context>& cr,
                   const SimToPix& pix) const;
 
-    void DrawGridBin(const Cairo::RefPtr<Cairo::Context>& cr,
-                     const SimToPix& pix, const GridBin& grid_bin) const;
+    void DrawSingleCountPlot(const Cairo::RefPtr<Cairo::Context>& cr,
+                             const SimToPix& pix) const;
+
+    void DrawLogRatioPlot(const Cairo::RefPtr<Cairo::Context>& cr,
+                          const SimToPix& pix) const;
+
+    static bool ShowLogRatioBin(std::size_t count_numer, std::size_t count_denom,
+                                std::size_t count_threshold);
+
+    void DrawSingleCountGridBin(const Cairo::RefPtr<Cairo::Context>& cr,
+                                const SimToPix& pix, const GridBin& grid_bin) const;
+
+    static void DrawLogRatioGridBin(const Cairo::RefPtr<Cairo::Context>& cr,
+                                    const SimToPix& pix, const GridBin& grid_bin,
+                                    double log_ratio_scale);
 
     const std::string name_;
 };

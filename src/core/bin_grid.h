@@ -24,6 +24,8 @@ public:
 
     [[nodiscard]] std::string GetName() const;
 
+    [[nodiscard]] RelCountType GetRelCountType() const;
+
     [[nodiscard]] const GridBin& GetTotalBin() const;
 
     [[nodiscard]] const std::vector<GridBin>& GetAllBins() const;
@@ -61,12 +63,11 @@ protected:
     const Vec grid_min_;
     const Vec grid_max_;
     const Vec pos_to_index_;
-    const long grid_lock_iteration_;
+    const std::vector<long> grid_lock_iterations_;
     std::vector<CellAtom*> cell_atoms_;
     std::vector<GridAtom*> grid_atoms_;
     GridBin total_bin_;
     std::vector<GridBin> all_bins_;
-
 };
 
 } // namespace cirsim

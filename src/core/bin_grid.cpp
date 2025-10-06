@@ -21,7 +21,7 @@ BinGrid::BinGrid(const BinGridCfg& cfg,
       grid_min_(cfg.grid_min_),
       grid_max_(cfg.grid_max_),
       pos_to_index_(CalcPosToIndex(cfg)),
-      grid_lock_iteration_(cfg.grid_lock_iteration_),
+      grid_lock_iterations_(cfg.grid_lock_iterations_),
       cell_atoms_(std::move(cell_atoms)),
       grid_atoms_(std::move(grid_atoms)),
       total_bin_(CreateTotalBin(cfg)),
@@ -33,6 +33,10 @@ BinGrid::~BinGrid()
 
 std::string BinGrid::GetName() const {
     return bin_grid_cfg_.name_;
+}
+
+RelCountType BinGrid::GetRelCountType() const {
+    return bin_grid_cfg_.rel_count_type_;
 }
 
 const GridBin& BinGrid::GetTotalBin() const {
@@ -78,13 +82,16 @@ void BinGrid::CountTimeStep() {
         LockCell& lock_cell = *(cell_atom->lock_cell_);
         const Mtx& piston_rot = lock_cell.piston_rot_;
         for (const GridAtom* grid_atom : grid_atoms_) {
-            bool is_lock_iteration = grid_atom->grid_cell_->parent_grid_->lock_timer_
-                                              .IsGridLockIteration(grid_lock_iteration_);
-            if (is_lock_iteration) {
-                Vec bin_grid_pos = piston_rot.Mul(grid_atom->pos_);
-                GridBin& grid_bin = DecideBin(bin_grid_pos);
-                grid_bin.IncrementCount();
-                total_bin_.IncrementCount();
+            const LockTimer& lock_timer = grid_atom->grid_cell_->parent_grid_->lock_timer_;
+            const std::size_t n_lock_iter = grid_lock_iterations_.size();
+            for (std::size_t lock_iter_index = 0; lock_iter_index < n_lock_iter; ++lock_iter_index) {
+                const long grid_lock_iteration = grid_lock_iterations_[lock_iter_index];
+                if (lock_timer.IsGridLockIteration(grid_lock_iteration)) {
+                    Vec bin_grid_pos = piston_rot.Mul(grid_atom->pos_);
+                    GridBin& grid_bin = DecideBin(bin_grid_pos);
+                    grid_bin.IncrementCount(lock_iter_index);
+                    total_bin_.IncrementCount(lock_iter_index);
+                }
             }
         }
     }
@@ -112,7 +119,8 @@ mpf_class BinGrid::CalcPosToIndex(std::size_t n_cells,
 GridBin BinGrid::CreateTotalBin(const BinGridCfg& cfg) {
     return GridBin(
         cfg.n_cells_x_, cfg.n_cells_y_,
-        cfg.grid_min_, cfg.grid_max_
+        cfg.grid_min_, cfg.grid_max_,
+        cfg.grid_lock_iterations_.size()
     );
 }
 
@@ -140,7 +148,8 @@ std::vector<GridBin> BinGrid::CreateAllBins(const BinGridCfg& cfg) {
                 Vec cell_max(cell_max_x, cell_max_y);
                 all_bins.emplace_back(
                     cell_index_x, cell_index_x,
-                    cell_min, cell_max
+                    cell_min, cell_max,
+                    cfg.grid_lock_iterations_.size()
                 );
             }
         }

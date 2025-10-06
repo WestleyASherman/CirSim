@@ -1,5 +1,20 @@
 
 #####################
+#  2025 Oct 05 Sun  #
+#####################
+
+! Backup preparing push up to GitHub
+! committing initial relative plot
+tar czvf arcv/cirsim251005A.tgz cirsim
+
+#####################
+#  2025 Jun 14 Sat  #
+#####################
+
+! Backup while improving counts and plots
+tar czvf arcv/cirsim250614A.tgz cirsim
+
+#####################
 #  2025 Jun 08 Sun  #
 #####################
 
