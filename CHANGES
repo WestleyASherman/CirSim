@@ -7,6 +7,9 @@
 ! committing initial relative plot
 tar czvf arcv/cirsim251005A.tgz cirsim
 
+! Backup before initial push up to GitHub
+tar czvf arcv/cirsim251005B.tgz cirsim
+
 #####################
 #  2025 Jun 14 Sat  #
 #####################
